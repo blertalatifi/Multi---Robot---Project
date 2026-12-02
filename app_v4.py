@@ -1,0 +1,276 @@
+from pathlib import Path
+import json, re, base64
+import streamlit as st
+import streamlit.components.v1 as components
+import plotly.graph_objects as go
+import simulation as sim
+from simulation_v3 import HybridSimulation
+import simulation_v4 as auction_lab
+from copy import deepcopy
+
+HYBRID = "MADQN + A* recovery"
+
+ROOT = Path(__file__).resolve().parent
+st.set_page_config(page_title='MultiRobot | Warehouse Lab', page_icon='🤖', layout='wide')
+st.markdown('''<style>
+.block-container{max-width:1420px;padding-top:2.3rem;padding-bottom:3rem}
+[data-testid="stMetric"]{background:#fff;border:1px solid #dce5ee;border-radius:16px;padding:16px 19px;box-shadow:0 3px 12px rgba(23,40,61,.035)}
+[data-testid="stMetricLabel"]{color:#52677d;font-weight:600}
+[data-testid="stMetricValue"]{font-weight:650;letter-spacing:-.04em;color:#17283d}
+[data-testid="stSidebar"]{border-right:1px solid #dce5ee}
+[data-testid="stPlotlyChart"]{background:#fff;border:1px solid #dce5ee;border-radius:18px;padding:8px;overflow:hidden}
+.stButton button{border-radius:10px;min-height:42px;font-weight:600}
+.lab-eyebrow{color:#42638a;font-size:.74rem;letter-spacing:.14em;font-weight:700;margin-bottom:.45rem}
+.lab-header{padding:1.1rem 0 .6rem;border-bottom:1px solid #dce5ee;margin-bottom:1.15rem}
+.lab-header h1{font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-.045em;margin:0;padding:0;line-height:1.14}
+.lab-header p{color:#52677d;font-size:.92rem;margin:.5rem 0 1rem}
+@media(prefers-color-scheme:dark){[data-testid="stMetric"],[data-testid="stPlotlyChart"]{box-shadow:none}}
+</style>''', unsafe_allow_html=True)
+
+def heading(kicker,title,subtitle):
+    st.markdown(f'<div class="lab-header"><div class="lab-eyebrow">{kicker}</div><h1>{title}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
+
+COLORS = {'Robot 1':'#3478f6','Robot 2':'#ef9934','Robot 3':'#20a77c'}
+
+@st.cache_resource
+def model():
+    return sim.load_saved_model()
+
+@st.cache_data
+def notebook():
+    return json.loads((ROOT/'MultiRobot_Project_Cell196.ipynb').read_text(encoding='utf-8'))['cells']
+
+def new_run(mode):
+    if mode == 'A* visual demo':
+        return sim.VisualSimulation()
+    if mode == HYBRID:
+        return HybridSimulation(model())
+    return sim.MADQNSimulation(model())
+
+def chart(run):
+    fig = go.Figure(go.Heatmap(z=run.grid, x=list(range(10)),y=list(range(10)), zmin=0,zmax=1,
+        colorscale=[[0,'#edf2f7'],[0.49,'#edf2f7'],[0.5,'#64748b'],[1,'#64748b']], showscale=False,
+        xgap=2,ygap=2,hovertemplate='Row %{y}, column %{x}<extra></extra>'))
+    for n,p in run.positions.items():
+        color=COLORS[n]; route=run.routes.get(n)
+        trace=[h[n] for h in run.history]
+        fig.add_trace(go.Scatter(x=[p[1] for p in trace],y=[p[0] for p in trace],mode='lines',line=dict(color=color,width=3),opacity=.35,showlegend=False,hoverinfo='skip'))
+        if route:
+            fig.add_trace(go.Scatter(x=[p[1] for p in route],y=[p[0] for p in route],mode='lines',line=dict(color=color,dash='dot',width=2.5),showlegend=False,hoverinfo='skip'))
+        g=sim.GOALS[n]; pickup=sim.task_assignments[n]['pickup']
+        fig.add_trace(go.Scatter(x=[pickup[1]],y=[pickup[0]],mode='markers',marker=dict(symbol='square-open',size=14,color='#c18a13',line=dict(width=2)),showlegend=False,name=f'{n} pickup'))
+        fig.add_trace(go.Scatter(x=[g[1]],y=[g[0]],mode='markers',marker=dict(symbol='star',size=21,color=color,line=dict(color='white',width=1)),showlegend=False,name=f'{n} goal'))
+        fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers+text',text=[n[-1]],textfont=dict(color='white',size=13),textposition='middle center',marker=dict(size=28,color=color,line=dict(color='white',width=2)),name=n))
+    if run.dynamic:
+        fig.add_trace(go.Scatter(x=[p[1] for p in run.dynamic],y=[p[0] for p in run.dynamic],mode='markers',marker=dict(symbol='x',color='#ef4444',size=19),name='Added obstacle'))
+    fig.update_layout(height=610, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
+    return fig
+
+st.sidebar.title('Warehouse Lab')
+st.sidebar.caption('AUTONOMOUS SYSTEMS / RESEARCH')
+page=st.sidebar.radio('Workspace',['Live simulation','Task auction','Saved notebook results','Project notes'])
+st.sidebar.caption('MultiRobot · A* / MADQN / Hybrid / Auction · Python')
+
+if page == 'Live simulation':
+    heading('01 / LIVE SIMULATION','MultiRobot Intelligence','Autonomous warehouse · interactive research demonstrator')
+    mode=st.sidebar.radio('Algorithm',['A* visual demo','MADQN saved policy',HYBRID])
+    if st.session_state.get('mode') != mode or 'run' not in st.session_state:
+        try:
+            st.session_state.run = new_run(mode)
+        except Exception as e:
+            st.error(f'Model/environment could not be loaded: {e}'); st.stop()
+        st.session_state.mode=mode; st.session_state.running=False
+    if mode=='A* visual demo':
+        st.info('Original CELL 188/190 navigation demo. Stars are destinations; squares are pickup points for reference. Reaching a star here is not a verified pickup-and-delivery task.')
+    elif mode == HYBRID:
+        st.info('CELL 147 → 149C → 149D: run the saved MADQN policy first, then recover Robot 2 with A* if it is carrying an undelivered package. No retraining. Other robots wait during recovery.')
+    else:
+        st.info('Saved MADQN weights + recovered original training environment. No A* fallback, no retraining. Incomplete deliveries are displayed as such.')
+    speed=st.sidebar.select_slider('Simulation speed',options=['Slow','Normal','Fast'],value='Normal',key='simulation_speed')
+    interval={'Slow':1.0,'Normal':0.5,'Fast':0.2}[speed]
+    st.sidebar.caption('Speed changes playback only, not the algorithms.')
+    @st.fragment(run_every=interval if st.session_state.running else None)
+    def live():
+        run=st.session_state.run
+        if st.session_state.running and not run.done:
+            run.step()
+        if run.done and st.session_state.running:
+            st.session_state.running=False
+            st.rerun()
+        a,b,c,d=st.columns(4)
+        a.metric('Robots',len(run.positions)); b.metric('Goals reached' if mode=='A* visual demo' else 'Deliveries',f'{sum(run.completed.values())}/{len(run.positions)}'); c.metric('Steps',run.steps); d.metric('Observed conflicts',run.collisions)
+        st.progress(sum(run.completed.values())/len(run.positions),text=f'{sum(run.completed.values())} of {len(run.positions)} '+('destinations reached' if mode=='A* visual demo' else 'deliveries completed'))
+        if mode == HYBRID:
+            st.caption(f'Phase: {run.phase} · MADQN steps: {run.policy_steps} · A* recovery steps: {run.recovery_steps}')
+            if run.policy_deliveries is not None:
+                st.caption(f'Deliveries before recovery: {run.policy_deliveries}/3 · MADQN reward: {run.policy_reward:.1f} · A* recovery reward: {run.recovery_reward:.1f} · Action agreements: {run.agreements}/{run.recovery_steps}')
+        main,side=st.columns([1.85,1],gap='large')
+        with main:
+            st.subheader('Warehouse map')
+            st.plotly_chart(chart(run),width='stretch',config={'displayModeBar':False,'scrollZoom':False})
+            st.caption('Solid faint lines: executed movement · dotted lines: current A* routes · stars: goals · squares: pickup points.')
+        with side:
+            st.subheader('Simulation controls')
+            x,y=st.columns(2)
+            if x.button('▶ Start',disabled=st.session_state.running or run.done,width='stretch',type='primary'):
+                st.session_state.running=True; st.rerun()
+            if y.button('⏸ Pause',disabled=not st.session_state.running,width='stretch'):
+                st.session_state.running=False; st.rerun()
+            x,y=st.columns(2)
+            if x.button('Next step',disabled=st.session_state.running or run.done,width='stretch'):
+                run.step(); st.rerun()
+            if y.button('Reset',width='stretch'):
+                st.session_state.run=new_run(mode);st.session_state.running=False;st.rerun()
+            if mode=='A* visual demo':
+                st.subheader('Dynamic obstacles')
+                r,c=st.columns(2)
+                row=r.number_input('Row',min_value=0,max_value=9,value=0,step=1)
+                col=c.number_input('Column',min_value=0,max_value=9,value=4,step=1)
+                if st.button('Add & replan',disabled=st.session_state.running,width='stretch'):
+                    run.add_obstacle((int(row),int(col)));st.rerun()
+            else:
+                st.metric('Cumulative reward',f'{run.reward:.1f}')
+                if mode == HYBRID:
+                    st.metric('A* recovery steps',run.recovery_steps)
+                    st.caption('Combined reward includes both phases; it is not the original MADQN-only reward.')
+            st.subheader('Robot status')
+            for n,p in run.positions.items():
+                status='Reached goal' if run.completed[n] else 'Navigating'
+                if mode!='A* visual demo':
+                    status='Delivered' if run.completed[n] else 'Carrying' if run.carrying[n] else 'Pickup pending'
+                with st.container(border=True):
+                    left,right=st.columns([1,1])
+                    left.markdown(f'**{n}**')
+                    right.caption(f'Row {p[0]} · Col {p[1]}')
+                    st.caption(('✓ ' if run.completed[n] else '· ')+status)
+            st.text(run.message)
+            if run.done:
+                if all(run.completed.values()): st.success('All destinations reached.' if mode=='A* visual demo' else 'All deliveries completed.')
+                else: st.warning('Run ended with incomplete goals or deliveries.')
+                st.caption('Reset to start again.')
+    live()
+
+elif page == 'Task auction':
+    st.session_state.running=False
+    heading('04 / TASK ALLOCATION','Task auction','Priority-based allocation · bidding and emergency route planning')
+    scenario=st.radio('Experiment',['Standard auction (CELL 106)','Urgent task (CELL 137)','Safe emergency route (CELL 140)'],horizontal=True)
+    busy=[]; route=None
+    if scenario.startswith('Standard'):
+        positions=auction_lab.STANDARD_POSITIONS
+        tasks=deepcopy(auction_lab.STANDARD_TASKS)
+        st.info('Highest priority first. The lowest Manhattan distance to pickup wins. Each robot receives at most one task.')
+        for task,col in zip(tasks,st.columns(3)):
+            task['priority']=col.number_input(f"{task['id']} priority",1,5,task['priority'],step=1,key='priority_'+task['id'])
+        rounds,assignments=auction_lab.auction(positions,tasks)
+        metric='Manhattan distance'
+    elif scenario.startswith('Urgent'):
+        positions=auction_lab.EMERGENCY_POSITIONS
+        tasks=[deepcopy(auction_lab.EMERGENCY_TASK)]
+        st.info('Original CELL 137 logical snapshot. Busy robots cannot bid. This example is not a warehouse route.')
+        busy=st.multiselect('Busy robots',list(positions),default=['Robot 2'],key='auction_busy')
+        rounds,assignments=auction_lab.auction(positions,tasks,busy)
+        metric='Manhattan distance'
+    else:
+        positions=auction_lab.FINISHED_POSITIONS
+        tasks=[deepcopy(auction_lab.EMERGENCY_TASK)]
+        st.info('CELL 140 post-delivery positions. Other robots stay still. Only candidates with a verified pickup-and-delivery A* route can bid.')
+        result,candidates=auction_lab.safe_emergency(positions,tasks[0],sim.warehouse)
+        rounds=[result]; assignments={result['winner']:tasks[0]} if result['winner'] else {}
+        route=candidates[result['winner']]['route'] if result['winner'] else None
+        metric='A* pickup steps'
+    a,b,c,d=st.columns(4)
+    a.metric('Tasks assigned',f'{len(assignments)}/{len(tasks)}')
+    b.metric('Initially free robots',len(positions)-len(busy))
+    c.metric('Bids submitted',sum(len(r['bids']) for r in rounds))
+    d.metric('Winning bid total',sum(r['bids'][r['winner']] for r in rounds if r['winner']))
+    st.progress(len(assignments)/len(tasks),text=f'{len(assignments)} of {len(tasks)} tasks assigned (not delivered)')
+    st.subheader('Auction rounds')
+    table=[]
+    for i,r in enumerate(rounds,1):
+        t=r['task'];table.append({'Round':i,'Task':t['id'],'Priority':t['priority'],**{n:str(r['bids'][n]) if n in r['bids'] else '—' for n in positions},'Winner':r['winner'] or 'Unassigned'})
+    st.table(table)
+    st.caption(f'Bid metric: {metric}. A dash means unavailable or no safe route. Equal bids use robot name; equal priorities retain input order.')
+    ix=st.slider('Inspect bidding round',1,len(rounds),1,key='auction_round')-1 if len(rounds)>1 else 0
+    r=rounds[ix];task=r['task']
+    left,right=st.columns([1.65,1],gap='large')
+    with left:
+        st.subheader('Allocation map')
+        grid=sim.np.zeros((10,10),dtype=int) if scenario.startswith('Urgent') else sim.warehouse
+        fig=go.Figure(go.Heatmap(z=grid,zmin=0,zmax=1,colorscale=[[0,'#edf2f7'],[.49,'#edf2f7'],[.5,'#64748b'],[1,'#64748b']],showscale=False,xgap=2,ygap=2,hoverinfo='skip'))
+        if route:
+            frame=st.slider('Route preview step',0,len(route)-1,0,key='auction_route_step')
+            fig.add_trace(go.Scatter(x=[p[1] for p in route],y=[p[0] for p in route],mode='lines',line=dict(color='#20a77c',dash='dot',width=3),name='Verified A* plan'))
+            fig.add_trace(go.Scatter(x=[p[1] for p in route[:frame+1]],y=[p[0] for p in route[:frame+1]],mode='lines',line=dict(color='#20a77c',width=4),name='Preview'))
+        for n,pos in positions.items():
+            p=route[frame] if route and n==r['winner'] else pos
+            color='#94a3b8' if n not in r['bids'] else COLORS[n]
+            fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers+text',text=[n[-1]],textposition='middle center',textfont=dict(color='white',size=13),marker=dict(size=29,color=color,line=dict(color='white',width=2)),name=n))
+        for k,sym,c in [('pickup','square-open','#c18a13'),('delivery','star','#137b59')]:
+            p=task[k];fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers',marker=dict(symbol=sym,size=22,color=c,line=dict(width=2)),name=k.title()))
+        fig.update_layout(height=540,margin=dict(l=40,r=15,t=15,b=65),xaxis=dict(title='Column',range=[-.5,9.5],dtick=1,fixedrange=True,constrain='domain'),yaxis=dict(title='Row',range=[9.5,-.5],dtick=1,scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain'),legend=dict(orientation='h',y=-.14),paper_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig,width='stretch',config={'displayModeBar':False})
+    with right:
+        st.subheader(f"Round {ix+1} · {task['id']}")
+        st.caption(f"Priority {task['priority']} · Pickup {task['pickup']} · Delivery {task['delivery']}")
+        for n in positions:
+            if n in r['bids']: st.metric(n,r['bids'][n],help=metric)
+            else: st.caption(f'{n} · Unavailable for this round')
+        if r['winner']: st.success(f"Winner: {r['winner']}")
+        else: st.warning('No eligible robot. Task remains unassigned.')
+        if route:
+            st.metric('Planned route length',len(route)-1)
+            st.success('Route safety checks passed against static obstacles and stationary robots.')
+            st.caption('The slider previews the verified plan, not an executed delivery.')
+    st.subheader('Final assignments')
+    for n in positions:
+        t=assignments.get(n)
+        st.write(f"**{n}** — {t['id']} (priority {t['priority']})" if t else f"**{n}** — {'Busy' if n in busy else 'Unassigned'}")
+    st.caption('Recomputes the auction locally without altering the saved model, notebook, or live simulation. Assignments are not completed deliveries.')
+
+elif page=='Saved notebook results':
+    st.session_state.running=False
+    heading('02 / RESEARCH ARCHIVE','Research results archive','Original saved outputs, not recalculated. Python source is hidden.')
+    try: cells=notebook()
+    except Exception as e: st.error(str(e));st.stop()
+    entries=[(i,c) for i,c in enumerate(cells) if c.get('outputs')]
+    def label(i):
+        source=''.join(cells[i].get('source',[])); first=next((l.strip().lstrip('# ') for l in source.splitlines() if l.strip()),'Output')
+        return f'{i+1:03d} · {first[:100]}'
+    kind=st.radio('Show',['Visual results','All saved outputs','Saved images','Saved HTML / animations','Jupyter widgets'],horizontal=True)
+    types={'Visual results':{'image/png','image/jpeg','text/html','application/vnd.jupyter.widget-view+json'},'Saved images':{'image/png','image/jpeg'},'Saved HTML / animations':{'text/html'},'Jupyter widgets':{'application/vnd.jupyter.widget-view+json'}}
+    if kind in types:
+        entries=[(i,c) for i,c in entries if any(set(o.get('data',{})) & types[kind] for o in c['outputs'])]
+    search=st.text_input('Find a result',placeholder='e.g. animation, CELL 150, benchmark')
+    if search.strip():
+        entries=[(i,c) for i,c in entries if search.casefold().strip() in label(i).casefold() or search.casefold().strip() in ''.join(c.get('source',[])).casefold()]
+    st.caption(f'{len(entries)} matching notebook cells')
+    if not entries:
+        st.info('No matching results. Change the filter or search.')
+        st.stop()
+    choice=st.selectbox('Notebook result', [i for i,c in entries],format_func=label)
+    allow_html=st.checkbox('Enable saved interactive HTML for this view (only if you trust the notebook)',value=False)
+    for o in cells[choice]['outputs']:
+        data=o.get('data',{}); typ=o.get('output_type')
+        if 'application/vnd.jupyter.widget-view+json' in data:
+            st.warning('Original Jupyter widget requires a Jupyter kernel. Its controls are not replayed from saved output. Use Live simulation for the rebuilt controls.')
+        elif 'image/png' in data: st.image(base64.b64decode(''.join(data['image/png'])))
+        elif 'image/jpeg' in data: st.image(base64.b64decode(''.join(data['image/jpeg'])))
+        elif 'text/html' in data:
+            if allow_html: components.html(''.join(data['text/html']),height=760,scrolling=True)
+            else: st.info('Saved HTML/animation available. Enable the checkbox to render it.')
+        elif typ=='stream': st.text(''.join(o.get('text',[])))
+        elif typ=='error': st.code('\n'.join(o.get('traceback',[])),language=None)
+        elif 'text/plain' in data: st.text(''.join(data['text/plain']))
+
+else:
+    st.session_state.running=False
+    heading('03 / DOCUMENTATION','Project notes','Methods, sources and limitations of the research demonstrator.')
+    st.markdown('''**Source:** MultiRobot_Project_Cell196.ipynb · 259 cells.
+
+- A* demo: recovery cell 143, map from cells 179/182, movement from cell 190. Two blocked goal cells were cleared in the original demonstration copy; the training map remains unchanged.
+- MADQN: saved model selected in cell 174, original environment from cell 143, greedy inference as in cell 147. Observed conflicts count actual same-cell/swap outcomes, not blocked attempts.
+- Archive: previously saved plots, logs and animations. Jupyter widgets require their own kernel; moving-obstacle experiments remain archived.
+- Task auction: CELL 106/137 Manhattan bids and CELL 140 A* route planning, separate from live simulation. Equal bids use a deterministic robot-name tie-break.
+- Hybrid: CELL 147 policy followed by CELL 149C/149D recovery for Robot 2 only, using a fresh environment with restored positions, carrying flags and completion flags. Total steps include both phases. This is not a separate multi-episode benchmark.
+- No notebook execution, no weight modification and no model training occurs when opening this app.
+- This is a research demonstration, not an industrial robot safety controller.''')
