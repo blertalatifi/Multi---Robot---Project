@@ -15,23 +15,40 @@ HYBRID = "MADQN + A* recovery"
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='MultiRobot | Research Studio', page_icon='🤖', layout='wide')
 st.markdown('''<style>
-.block-container{max-width:1480px;padding-top:2rem;padding-bottom:3rem}
-[data-testid="stMetric"]{background:#fff;border:1px solid #dbe5ef;border-radius:17px;padding:15px 18px;box-shadow:0 3px 14px rgba(23,40,61,.035)}
-[data-testid="stMetricLabel"]{color:#52677d;font-weight:600}
-[data-testid="stMetricValue"]{font-weight:670;letter-spacing:-.045em;color:#17283d}
-[data-testid="stSidebar"]{border-right:1px solid #dce5ee}
-[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.25rem 0}
-[data-testid="stPlotlyChart"]{background:#fff;border:1px solid #dce5ee;border-radius:18px;padding:8px;overflow:hidden}
-.stButton button,.stDownloadButton button{border-radius:10px;min-height:42px;font-weight:600}
-.lab-eyebrow{color:#42638a;font-size:.74rem;letter-spacing:.15em;font-weight:700;margin-bottom:.55rem}
-.lab-header{padding:.7rem 0 .6rem;border-bottom:1px solid #dce5ee;margin-bottom:1.15rem}
-.lab-header h1{font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-.045em;margin:0;padding:0;line-height:1.14}
-.lab-header p{color:#52677d;font-size:.94rem;margin:.5rem 0 1rem}
-.hero{padding:clamp(22px,4vw,46px);background:linear-gradient(120deg,#102940,#174f73);color:#f2f8ff;border:1px solid #244f6a;border-radius:24px;margin:0 0 1.2rem;position:relative;overflow:hidden}
-.hero h1{color:#fff;font-size:clamp(2rem,4vw,3.5rem);line-height:1.12;letter-spacing:-.055em;margin:.45rem 0 .7rem;padding:0}
-.hero p{color:#d2e4f2;max-width:700px;line-height:1.65;margin:0}
-.hero .lab-eyebrow{color:#9ed9ec}
-.module-index{font-size:.73rem;color:#466b8d;letter-spacing:.11em;font-weight:700}
+/* Presentation only: no simulation logic or stored research assets are changed. */
+:root{--lab-ink:#17283d;--lab-muted:#52677d;--lab-line:#dbe5ef;--lab-accent:#245db6;--lab-surface:#fff;--lab-soft:#eef4fa}
+.block-container{max-width:1480px;padding-top:2.7rem;padding-bottom:3rem}
+[data-testid="stSidebar"]{border-right:1px solid var(--lab-line)}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:.6rem}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"]{gap:3px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.45rem .6rem;border:1px solid transparent;border-radius:8px;transition:background-color .16s,border-color .16s;min-height:36px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:rgba(52,120,246,.07)}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){background:rgba(52,120,246,.10);border-color:rgba(52,120,246,.20)}
+[data-testid="stMetric"]{height:100%;min-width:0;background:var(--lab-surface);border:1px solid var(--lab-line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(23,40,61,.035)}
+[data-testid="stMetricLabel"]{color:var(--lab-muted);font-weight:600}
+[data-testid="stMetricValue"]{font-weight:650;letter-spacing:-.035em;color:var(--lab-ink);font-variant-numeric:tabular-nums}
+[data-testid="stPlotlyChart"]{background:var(--lab-surface);border:1px solid var(--lab-line);border-radius:14px;padding:6px;overflow:hidden}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stVerticalBlock"][style*="border"]{border-radius:12px}
+.stButton button,.stDownloadButton button{border-radius:8px;min-height:42px;font-weight:600;transition:background-color .16s,border-color .16s}
+.stButton button:focus-visible,.stDownloadButton button:focus-visible{outline:3px solid #80adf4;outline-offset:2px}
+[data-testid="stAlert"]{border-radius:10px}
+[data-testid="stDataFrame"]{border-radius:10px;overflow:hidden}
+.lab-eyebrow{color:#42638a;font-size:.72rem;letter-spacing:.12em;font-weight:700;margin-bottom:.55rem}
+.lab-header{padding:.35rem 0 .7rem;border-bottom:1px solid var(--lab-line);margin-bottom:.8rem}
+.lab-header h1{font-size:clamp(1.85rem,3.2vw,2.55rem);letter-spacing:-.035em;margin:0;padding:0;line-height:1.15}
+.lab-header p{color:var(--lab-muted);font-size:.95rem;margin:.55rem 0 .65rem;line-height:1.55}
+.hero{padding:clamp(23px,3.5vw,42px);background:linear-gradient(112deg,#132d44 0%,#1a4964 100%);color:#f2f8ff;border:1px solid #244f6a;border-radius:16px;margin:0 0 .65rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-22px;top:-48px;width:310px;height:310px;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(189,227,242,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(189,227,242,.45) 1px,transparent 1px);background-size:29px 29px;transform:rotate(-10deg);mask-image:linear-gradient(135deg,transparent 8%,black 85%)}
+.hero h1,.hero p,.hero .lab-eyebrow,.hero .hero-foot{position:relative;z-index:1}
+.hero h1{color:#fff;font-size:clamp(2rem,3.6vw,3.15rem);line-height:1.12;letter-spacing:-.045em;margin:.45rem 0 .7rem;padding:0}
+.hero p{color:#d2e4f2;max-width:700px;line-height:1.6;margin:0}
+.hero .lab-eyebrow{color:#a9d9ed}
+.hero-foot{margin-top:1.3rem;padding-top:.85rem;border-top:1px solid rgba(207,234,248,.24);color:#d4e9f4;font-size:.81rem;letter-spacing:.015em}
+.module-index{font-size:.72rem;color:#466b8d;letter-spacing:.1em;font-weight:700;margin-bottom:.1rem}
+.robot-name{display:flex;align-items:center;gap:8px;font-size:.94rem;font-weight:650}
+.robot-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;display:inline-block}
+@media(max-width:720px){.block-container{padding-top:2rem}.hero{padding:22px}.hero::after{opacity:.07}[data-testid="stMetric"]{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.stButton button,.stDownloadButton button,[data-testid="stSidebar"] [data-testid="stRadio"] label{transition:none}}
 </style>''', unsafe_allow_html=True)
 
 def heading(kicker,title,subtitle):
@@ -70,12 +87,12 @@ def chart(run):
         fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers+text',text=[n[-1]],textfont=dict(color='white',size=13),textposition='middle center',marker=dict(size=28,color=color,line=dict(color='white',width=2)),name=n))
     if run.dynamic:
         fig.add_trace(go.Scatter(x=[p[1] for p in run.dynamic],y=[p[0] for p in run.dynamic],mode='markers',marker=dict(symbol='x',color='#ef4444',size=19),name='Added obstacle'))
-    fig.update_layout(height=550, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
+    fig.update_layout(height=600, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
     return fig
 
 PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Performance comparison','Saved notebook results','Project notes']
-st.sidebar.title('Warehouse Lab')
-st.sidebar.caption('MULTIROBOT · RESEARCH STUDIO / V7')
+st.sidebar.title('MultiRobot')
+st.sidebar.caption('Warehouse Research Studio · V7')
 page=st.sidebar.radio('Workspace',PAGES,key='workspace_v7')
 st.sidebar.divider()
 st.sidebar.caption('Autonomous systems · A* / MADQN / Hybrid / Auction')
@@ -88,7 +105,7 @@ if page != 'Live simulation':
     st.session_state.running=False
 
 if page == 'Overview':
-    st.markdown('''<div class="hero"><div class="lab-eyebrow">MULTIROBOT INTELLIGENCE / RESEARCH STUDIO</div><h1>Autonomous warehouse<br>simulation &amp; intelligence.</h1><p>Explore coordinated robot navigation, learned policies, task allocation and dynamic path replanning in a reproducible 10 × 10 warehouse. Run experiments and compare measured outcomes.</p></div>''',unsafe_allow_html=True)
+    st.markdown('''<div class="hero"><div class="lab-eyebrow">MULTIROBOT INTELLIGENCE / RESEARCH STUDIO</div><h1>Autonomous multi-robot<br>warehouse coordination</h1><p>Explore coordinated robot navigation, learned policies, task allocation and dynamic path replanning in a reproducible 10 × 10 warehouse. Run experiments and compare measured outcomes.</p><div class="hero-foot">Path planning &nbsp;·&nbsp; Reinforcement learning &nbsp;·&nbsp; Task allocation</div></div>''',unsafe_allow_html=True)
     a,b,c=st.columns(3)
     a.metric('Warehouse grid','10 × 10'); b.metric('Robots',3); c.metric('Benchmark algorithms',3)
     st.subheader('Research modules')
@@ -179,7 +196,7 @@ elif page == 'Live simulation':
                     status='Delivered' if run.completed[n] else 'Carrying' if run.carrying[n] else 'Pickup pending'
                 with st.container(border=True):
                     left,right=st.columns([1,1])
-                    left.markdown(f'**{n}**')
+                    left.markdown(f'<div class="robot-name"><span class="robot-dot" style="background:{COLORS[n]}"></span>{n}</div>',unsafe_allow_html=True)
                     right.caption(f'Row {p[0]} · Col {p[1]}')
                     st.caption(('✓ ' if run.completed[n] else '· ')+status)
             st.text(run.message)
@@ -246,7 +263,7 @@ elif page == 'Task auction':
             fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers+text',text=[n[-1]],textposition='middle center',textfont=dict(color='white',size=13),marker=dict(size=29,color=color,line=dict(color='white',width=2)),name=n))
         for k,sym,c in [('pickup','square-open','#c18a13'),('delivery','star','#137b59')]:
             p=task[k];fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers',marker=dict(symbol=sym,size=22,color=c,line=dict(width=2)),name=k.title()))
-        fig.update_layout(height=540,margin=dict(l=40,r=15,t=15,b=65),xaxis=dict(title='Column',range=[-.5,9.5],dtick=1,fixedrange=True,constrain='domain'),yaxis=dict(title='Row',range=[9.5,-.5],dtick=1,scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain'),legend=dict(orientation='h',y=-.14),paper_bgcolor='rgba(0,0,0,0)')
+        fig.update_layout(height=590,margin=dict(l=40,r=15,t=15,b=65),xaxis=dict(title='Column',range=[-.5,9.5],dtick=1,fixedrange=True,constrain='domain'),yaxis=dict(title='Row',range=[9.5,-.5],dtick=1,scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain'),legend=dict(orientation='h',y=-.14),paper_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig,width='stretch',config={'displayModeBar':False})
     with right:
         st.subheader(f"Round {ix+1} · {task['id']}")
@@ -309,7 +326,7 @@ elif page == 'Moving obstacles':
                 fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers+text',text=[n[-1]],textposition='middle center',textfont=dict(color='white',size=13),marker=dict(size=29,color=color,line=dict(color='white',width=2)),name=n))
             if run.obstacle is not None:
                 p=run.obstacle;fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers',marker=dict(symbol='x',size=23,color='#ef4444',line=dict(width=1,color='white')),name='Active obstacle'))
-            fig.update_layout(height=550,margin=dict(l=40,r=15,t=15,b=70),xaxis=dict(title='Column',range=[-.5,9.5],dtick=1,fixedrange=True,constrain='domain'),yaxis=dict(title='Row',range=[9.5,-.5],dtick=1,scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain'),legend=dict(orientation='h',y=-.14),paper_bgcolor='rgba(0,0,0,0)')
+            fig.update_layout(height=600,margin=dict(l=40,r=15,t=15,b=70),xaxis=dict(title='Column',range=[-.5,9.5],dtick=1,fixedrange=True,constrain='domain'),yaxis=dict(title='Row',range=[9.5,-.5],dtick=1,scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain'),legend=dict(orientation='h',y=-.14),paper_bgcolor='rgba(0,0,0,0)')
             st.plotly_chart(fig,width='stretch',config={'displayModeBar':False})
             st.caption('Red X: active blocked cell · solid lines: executed paths · dotted lines: remaining plans · stars: destinations.')
         with right:
