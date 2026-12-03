@@ -1,44 +1,103 @@
 # Multi-Robot AI Coordination in Dynamic Environments
 
 ## Project Overview
-This project focuses on coordinating autonomous robots in a dynamic warehouse environment using Artificial Intelligence, path planning, and task allocation.
 
-The goal is to complete pickup and delivery tasks efficiently while avoiding collisions and adapting to moving obstacles.
+An AI-powered multi-robot system designed to coordinate
+autonomous robots in a dynamic 10×10 warehouse environment.
+
+The objective is to complete pickup and delivery tasks
+efficiently while avoiding collisions and adapting to
+moving obstacles.
+
+Originally developed in Jupyter Notebook and Kaggle,
+the project now includes an interactive Streamlit dashboard.
 
 ## Technologies & Algorithms
-- **Python, Jupyter Notebook, Kaggle**
-- **PyTorch, NumPy, Pandas, Matplotlib**
-- **A*** – Path planning and dynamic replanning
-- **MADQN** – Multi-Agent Deep Q-Learning
-- **Auction-Based Allocation** – Task assignment based on priorities and robot availability
+
+- Python, PyTorch, NumPy, Pandas
+- Matplotlib, Plotly, Streamlit
+- A* and Coordinated Space-Time A*
+- Multi-Agent Deep Q-Network (MADQN)
+- Hybrid MADQN + A* Recovery
+- Auction-Based Task Allocation
 
 ## Main Features
-- Multi-robot warehouse simulation (10×10 grid)
-- Autonomous pickup and delivery tasks
-- Collision avoidance and coordinated movement
-- Dynamic and moving obstacle handling
-- MADQN training and A* recovery
-- Performance evaluation and scalability testing
+
+- Interactive multi-robot simulation
+- Autonomous pickup and delivery
+- Collision avoidance and robot coordination
+- Dynamic obstacles and automatic path replanning
+- Priority-based task allocation
+- Emergency task assignment
+- Algorithm performance comparison and CSV export
+- Research results and interactive animation archive
 
 ## Experimental Results
 
-| Test | Result |
-|---|---|
-| A* baseline | 3/3 deliveries, 17 steps |
-| MADQN training | 100 episodes |
-| MADQN evaluation | 2/3 deliveries per test; 0/20 full successes |
-| Hybrid A* recovery | 3/3 deliveries, 10 recovery steps |
-| Moving obstacle simulation | 12 steps, 0 collisions |
-| Multi-robot A* coordination | 3/3 goals, 15 steps, 0 collisions |
-| Scalability | A* planning tested with 1–3 robots |
+| Metric | A* | MADQN | Hybrid |
+|---|---:|---:|---:|
+| Deliveries | 3/3 | 2/3 | 3/3 |
+| Success rate | 100% | 66.67% | 100% |
+| Simulation steps | 17 | 110 | 110 |
+| Robot movements | 43 | 141 | 141 |
+| Observed conflicts | 0 | 0 | 0 |
+
+All three algorithms were evaluated under the same
+initial conditions and a common 110-step budget.
+
+The hybrid approach improved MADQN delivery success
+from 66.67% to 100% in the tested scenario.
+
+## Installation & Execution
+
+Clone the repository:
+
+```bash
+git clone https://github.com/blertalatifi/Multi---Robot---Project.git
+cd Multi---Robot---Project
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Launch the application:
+
+```bash
+python -m streamlit run app_v7.py --server.port 8508
+```
+
+Open: http://localhost:8508
+
+## Testing
+
+```bash
+python test_v7.py
+```
+
+All 11 automated regression tests passed locally.
+
+## Main Project Files
+
+- `app_v7.py` – Complete interactive dashboard
+- `MultiRobot_Project_Cell196.ipynb` – Research and experiments
+- `madqn_final_model.pth` – Trained MADQN model
+- `benchmark_v6.py` – Algorithm performance evaluation
+- `README_V7.md` – Detailed technical documentation
 
 ## Limitations & Future Work
-The MADQN model requires further training and optimization to achieve reliable completion of all tasks. Future improvements include PPO, larger robot teams, and more extensive dynamic-environment testing.
 
-The hybrid recovery is a demonstration rather than an independently evaluated policy.
+The MADQN model requires further optimization.
+Hybrid recovery is scenario-specific, and the benchmark
+covers one deterministic environment.
 
-## Project File
-**`MultiRobot_Project.ipynb`** – Implementation, simulations, and experimental results.
+Future work includes PPO, larger robot teams,
+generalized recovery strategies, and extended testing.
 
 ## Conclusion
-The project demonstrates effective A*-based multi-robot coordination, task allocation, and obstacle avoidance, while highlighting opportunities to improve reinforcement learning performance.
+
+The project demonstrates the integration of classical
+path planning, reinforcement learning, and intelligent
+task allocation for autonomous multi-robot coordination.
