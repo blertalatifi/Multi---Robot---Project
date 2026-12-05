@@ -9,6 +9,7 @@ import simulation_v4 as auction_lab
 import simulation_v5 as moving_lab
 import benchmark_v6 as benchmark
 from dynamic_tasks import DynamicTaskSimulation
+import scalability as scaling_lab
 from copy import deepcopy
 
 HYBRID = "MADQN + A* recovery"
@@ -91,7 +92,7 @@ def chart(run):
     fig.update_layout(height=600, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
     return fig
 
-PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Performance comparison','Saved notebook results','Project notes']
+PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Scalability testing','Performance comparison','Saved notebook results','Project notes']
 st.sidebar.title('MultiRobot')
 st.sidebar.caption('Warehouse Research Studio · V7')
 page=st.sidebar.radio('Workspace',PAGES,key='workspace_v7')
@@ -112,7 +113,7 @@ if page == 'Overview':
     a,b,c=st.columns(3)
     a.metric('Warehouse grid','10 × 10'); b.metric('Robots',3); c.metric('Benchmark algorithms',3)
     st.subheader('Research modules')
-    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks')]
+    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks'),('08','Scalability testing','Measure online A* dispatch with larger teams and warehouse maps.','Scalability testing')]
     def navigate(target):
         st.session_state.workspace_v7=target
     for i in range(0,len(modules),2):
@@ -458,6 +459,51 @@ elif page == 'Dynamic tasks':
         st.caption('Assignment occurs at a tick boundary. Busy robots finish their current jobs; priority resolves competition for free robots and next cells. Conservative cell reservations may cause waiting or deadlocks in other layouts. Safety stops count rejected invalid joint transitions, not all avoided conflicts. This is a discrete simulation, not a physical safety guarantee.')
     dispatch_live()
 
+elif page == 'Scalability testing':
+    heading('08 / SCALABILITY LAB','Scalability testing','Online A* dispatch · fixed workloads · larger robot teams')
+    st.info('This experiment reuses the priority auction and conservative A* movement rules from Dynamic tasks. It does not evaluate the MADQN model at larger team sizes.')
+    st.caption('For each warehouse size and seed, all team sizes share the same 12 tasks, task release times (0, 3, 8), obstacle proposals (4, 8), and starting-position prefix. Larger maps repeat the original shelf layout. Invalid obstacle proposals are rejected; their acceptance may differ by team.')
+    sizes=st.multiselect('Warehouse dimensions',list(scaling_lab.MAP_SIZES),default=list(scaling_lab.MAP_SIZES),format_func=lambda x:f'{x} × {x}')
+    if st.button('Run scalability benchmark',type='primary',disabled=not sizes):
+        try:
+            with st.spinner('Running fresh scaling experiments…'):
+                st.session_state.scaling_rows=scaling_lab.run_benchmark(tuple(sorted(sizes)))
+        except Exception as exc:
+            st.session_state.pop('scaling_rows',None)
+            st.error(f'Scalability benchmark failed: {exc}')
+    rows=st.session_state.get('scaling_rows')
+    if not rows:
+        st.caption('Choose map sizes and run the benchmark. Three fixed seeds are used per team size and map; each run has a 200-step ceiling.')
+    else:
+        summary=scaling_lab.summarize(rows)
+        a,b,c,d=st.columns(4)
+        a.metric('Executed runs',len(rows))
+        b.metric('Full deliveries',f"{sum(r['Deliveries']==r['Tasks'] for r in rows)}/{len(rows)} runs")
+        c.metric('Observed conflicts',sum(r['Observed conflicts'] for r in rows))
+        d.metric('Safety stops',sum(r['Safety stops'] for r in rows))
+        st.caption('Results below reflect the last completed benchmark. Compute time is measured locally and varies by machine.')
+        st.subheader('Mean results by warehouse and team size')
+        st.dataframe(summary,hide_index=True)
+        def scaling_plot(key,title):
+            fig=go.Figure()
+            colors=['#3478f6','#ef9934','#20a77c']
+            for i,grid in enumerate(dict.fromkeys(r['Grid'] for r in summary)):
+                group=[r for r in summary if r['Grid']==grid]
+                fig.add_trace(go.Scatter(x=[r['Robots'] for r in group],y=[r[key] for r in group],name=grid,mode='lines+markers',line=dict(color=colors[i],width=3),marker=dict(size=9)))
+            fig.update_layout(title=title,height=330,margin=dict(l=42,r=20,t=60,b=50),xaxis=dict(title='Robots',tickvals=list(scaling_lab.TEAM_SIZES)),yaxis=dict(rangemode='tozero'),legend=dict(orientation='h',y=-.25),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
+            return fig
+        a,b=st.columns(2)
+        a.plotly_chart(scaling_plot('Steps','Mean simulation steps'),width='stretch')
+        b.plotly_chart(scaling_plot('Success (%)','Mean delivery success (%)'),width='stretch')
+        a,b=st.columns(2)
+        a.plotly_chart(scaling_plot('Deliveries per 100 steps','Mean throughput'),width='stretch')
+        b.plotly_chart(scaling_plot('Active waits','Mean active robot waits'),width='stretch')
+        st.subheader('Individual runs')
+        st.dataframe(rows,hide_index=True)
+        st.download_button('Download scalability results (CSV)',scaling_lab.csv_results(rows).encode('utf-8-sig'),file_name='multirobot_scalability.csv',mime='text/csv')
+        st.caption('Mean delivery steps per run = completion step minus arrival step, for completed tasks only. Active waits count active robots unable to advance in a tick. Observed conflicts are executed same-cell and swap events; safety stops are rejected invalid joint transitions. Throughput = completed deliveries per 100 simulation steps.')
+        st.warning('Limited experiment: 12 tasks per run, three fixed seeds per configuration. The workload is fixed, not proportional to team size. Conservative reservations may cause waiting or deadlocks in other scenarios; results do not prove general scalability or safety.')
+
 elif page == 'Performance comparison':
     st.session_state.running = False
     heading('04 / PERFORMANCE LAB','Algorithm performance comparison','Matched pickup-and-delivery experiment · fresh runs · no retraining')
@@ -548,5 +594,6 @@ else:
 - Task auction: CELL 106/137 Manhattan bids and CELL 140 A* route planning, separate from live simulation. Equal bids use a deterministic robot-name tie-break.
 - Hybrid: CELL 147 policy followed by CELL 149C/149D recovery for Robot 2 only, using a fresh environment with restored positions, carrying flags and completion flags. Total steps include both phases. This is not a separate multi-episode benchmark.
 - Dynamic tasks: new online A* dispatch experiment with queued arrivals, priority auctions, conservative next-cell reservations and moving obstacles. Does not invoke MADQN.
+- Scalability: online auction + A* with 3, 5 or 10 robots, 10/15/20-cell-square warehouses, 12 tasks and three fixed seeds per configuration. No MADQN retraining.
 - No notebook execution, no weight modification and no model training occurs when opening this app.
 - This is a research demonstration, not an industrial robot safety controller.''')
