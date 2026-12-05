@@ -11,6 +11,7 @@ import benchmark_v6 as benchmark
 from dynamic_tasks import DynamicTaskSimulation
 import scalability as scaling_lab
 import madqn_optimization as learning_lab
+import advanced_metrics as metrics_lab
 from copy import deepcopy
 
 HYBRID = "MADQN + A* recovery"
@@ -93,7 +94,7 @@ def chart(run):
     fig.update_layout(height=600, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
     return fig
 
-PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Scalability testing','MADQN optimization','Performance comparison','Saved notebook results','Project notes']
+PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Scalability testing','MADQN optimization','Performance comparison','Advanced metrics','Saved notebook results','Project notes']
 st.sidebar.title('MultiRobot')
 st.sidebar.caption('Warehouse Research Studio · V7')
 page=st.sidebar.radio('Workspace',PAGES,key='workspace_v7')
@@ -114,7 +115,7 @@ if page == 'Overview':
     a,b,c=st.columns(3)
     a.metric('Warehouse grid','10 × 10'); b.metric('Robots',3); c.metric('Benchmark algorithms',3)
     st.subheader('Research modules')
-    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks'),('08','Scalability testing','Measure online A* dispatch with larger teams and warehouse maps.','Scalability testing'),('09','MADQN optimization','Compare the original and separately fine-tuned learned policies.','MADQN optimization')]
+    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks'),('08','Scalability testing','Measure online A* dispatch with larger teams and warehouse maps.','Scalability testing'),('09','MADQN optimization','Compare the original and separately fine-tuned learned policies.','MADQN optimization'),('10','Advanced metrics','Measure runtime, task efficiency and conflict diagnostics.','Advanced metrics')]
     def navigate(target):
         st.session_state.workspace_v7=target
     for i in range(0,len(modules),2):
@@ -592,6 +593,48 @@ elif page == 'Performance comparison':
         st.write(f"100-step MADQN: {reference['Deliveries']}/{reference['Tasks']} deliveries, {reference['Steps']} steps, reward {reference['Reward']}.")
         st.download_button('Download measured results (CSV)',benchmark.csv_results(rows),file_name='multirobot_benchmark_v6.csv',mime='text/csv')
         st.warning('Research limitation: one deterministic static-map scenario, not a statistical evaluation or general safety guarantee. Hybrid recovery is Robot 2-specific and includes a state-restoring reset. DQN is not benchmarked because no separate verified trained checkpoint is available. No simulated steps are interpreted as wall-clock runtime.')
+
+elif page == 'Advanced metrics':
+    heading('10 / PERFORMANCE DIAGNOSTICS','Advanced performance metrics','Matched algorithms · timing · task latency · conflict diagnostics')
+    st.info('Four methods on the original static layout, identical tasks and 110-step budget. Fine-tuned MADQN is evaluated on its training layout; hybrid remains Robot 2-specific. No retraining.')
+    repeats=st.slider('Timing repetitions',1,5,3)
+    if st.button('Run advanced benchmark',type='primary'):
+        try:
+            with st.spinner('Running matched simulations…'):
+                st.session_state.advanced_rows=metrics_lab.run_comparison(repeats)
+        except Exception as exc:
+            st.session_state.pop('advanced_rows',None); st.error(str(exc))
+    rows=st.session_state.get('advanced_rows')
+    if rows:
+        st.subheader('Measured algorithm efficiency')
+        st.dataframe(rows,hide_index=True)
+        for a,b in [('Deliveries per 100 steps','Moves per delivery'),('Median compute (s)','Mean completed delivery steps')]:
+            for col,key in zip(st.columns(2),(a,b)):
+                fig=go.Figure(go.Bar(x=[r['Algorithm'] for r in rows],y=[r[key] for r in rows],marker_color=['#3478f6','#ef9934','#20a77c','#8064c7']))
+                fig.update_layout(title=key,height=350,showlegend=False,xaxis=dict(tickangle=-15),yaxis=dict(rangemode='tozero'))
+                col.plotly_chart(fig,width='stretch')
+        st.download_button('Download advanced benchmark (CSV)',metrics_lab.csv_results(rows),file_name='advanced_metrics.csv',mime='text/csv')
+        st.caption('Timing includes simulation initialization and execution, not checkpoint loading or rendering. Median of deterministic repeats on this computer; not independent statistical trials. Mean completed delivery steps excludes unfinished tasks; interpret alongside success rate. Blocked moves are not equivalent to collisions avoided. Blank means not measured.')
+    st.divider()
+    st.subheader('Online dispatch safety diagnostics')
+    scenario=st.radio('Diagnostic scenario',['Original dynamic tasks','Shared pickup contention'],horizontal=True)
+    st.caption('Independent A* proposals ignore other robots and reservations. Compare potential same-cell and edge-swap pairs with the actual executed transitions. A proposal pair not realized is a counterfactual indicator, not a proven real-world collision prevented.')
+    if st.button('Run safety diagnostics'):
+        st.session_state.diagnostic_result=(scenario,metrics_lab.dynamic_diagnostics(scenario=='Shared pickup contention'))
+    result=st.session_state.get('diagnostic_result')
+    if result and result[0]==scenario:
+        totals,jobs,trace=result[1]
+        a,b,c,d=st.columns(4)
+        a.metric('Deliveries',f"{totals['Deliveries']}/{totals['Tasks']}")
+        b.metric('Independent proposal conflict pairs',totals['Independent proposal conflict pairs'])
+        c.metric('Proposal pairs not realized',totals['Proposal pairs not realized'])
+        d.metric('Observed conflict pairs',totals['Observed conflict pairs'])
+        st.write(f"Steps: {totals['Steps']} · Active waits: {totals['Active waits']} · Safety stops: {totals['Safety stops']}")
+        st.subheader('Task timing (simulation steps)')
+        st.dataframe(jobs,hide_index=True)
+        st.download_button('Download task timing (CSV)',metrics_lab.csv_results(jobs),file_name='task_timing.csv',mime='text/csv')
+        st.download_button('Download conflict trace (CSV)',metrics_lab.csv_results(trace),file_name='conflict_trace.csv',mime='text/csv')
+    st.warning('Safety diagnostics apply to discrete grid transitions only. The shared-pickup scenario is a separate constructed stress case, not a result from the original notebook.')
 
 elif page=='Saved notebook results':
     st.session_state.running=False
