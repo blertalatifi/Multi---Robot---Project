@@ -1,0 +1,2169 @@
+{
+  "seed": 42,
+  "episodes": 300,
+  "selected_episode": 230,
+  "step_budget": 110,
+  "training_layout": "original fixed starts/tasks/map",
+  "history": [
+    {
+      "Episode": 1,
+      "Training reward": -4730.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.5,
+      "Mean loss": 8.170826998623935
+    },
+    {
+      "Episode": 2,
+      "Training reward": -3198.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4935,
+      "Mean loss": 6.854102722236088
+    },
+    {
+      "Episode": 3,
+      "Training reward": -2694.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4870845,
+      "Mean loss": 6.6771906349394055
+    },
+    {
+      "Episode": 4,
+      "Training reward": -3854.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4807524015,
+      "Mean loss": 8.309756559985024
+    },
+    {
+      "Episode": 5,
+      "Training reward": -2902.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4745026202805,
+      "Mean loss": 7.021091240423697
+    },
+    {
+      "Episode": 6,
+      "Training reward": -1042.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.46833408621685346,
+      "Mean loss": 6.70900022983551
+    },
+    {
+      "Episode": 7,
+      "Training reward": -2434.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4622457430960344,
+      "Mean loss": 8.338136372742829
+    },
+    {
+      "Episode": 8,
+      "Training reward": -2518.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4562365484357859,
+      "Mean loss": 6.848812920706613
+    },
+    {
+      "Episode": 9,
+      "Training reward": -1080.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.4503054733061207,
+      "Mean loss": 6.196614677255804
+    },
+    {
+      "Episode": 10,
+      "Training reward": -3642.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4444515021531411,
+      "Mean loss": 7.594148423936632,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 11,
+      "Training reward": -1810.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.4386736326251503,
+      "Mean loss": 6.970180136816842
+    },
+    {
+      "Episode": 12,
+      "Training reward": -3606.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.4329708754010233,
+      "Mean loss": 6.847214513354832
+    },
+    {
+      "Episode": 13,
+      "Training reward": -1261.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.42734225402081,
+      "Mean loss": 8.091221020771908
+    },
+    {
+      "Episode": 14,
+      "Training reward": -3206.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.42178680471853947,
+      "Mean loss": 7.54596574817385
+    },
+    {
+      "Episode": 15,
+      "Training reward": -3462.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.41630357625719844,
+      "Mean loss": 7.5640360779232445
+    },
+    {
+      "Episode": 16,
+      "Training reward": -1814.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.41089162976585486,
+      "Mean loss": 6.569521001407078
+    },
+    {
+      "Episode": 17,
+      "Training reward": -4870.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.40555003857889876,
+      "Mean loss": 7.245982417353877
+    },
+    {
+      "Episode": 18,
+      "Training reward": -1882.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.4002778880773731,
+      "Mean loss": 5.736724274499076
+    },
+    {
+      "Episode": 19,
+      "Training reward": -2106.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.39507427553236724,
+      "Mean loss": 7.073778567490755
+    },
+    {
+      "Episode": 20,
+      "Training reward": -2402.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.3899383099504464,
+      "Mean loss": 6.812497862747738,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 21,
+      "Training reward": -481.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.38486911192109063,
+      "Mean loss": 5.589923790522984
+    },
+    {
+      "Episode": 22,
+      "Training reward": -4446.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.3798658134661165,
+      "Mean loss": 6.437766867024558
+    },
+    {
+      "Episode": 23,
+      "Training reward": -2326.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.3749275578910569,
+      "Mean loss": 6.94957646617183
+    },
+    {
+      "Episode": 24,
+      "Training reward": -1474.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.37005349963847317,
+      "Mean loss": 5.687141469546726
+    },
+    {
+      "Episode": 25,
+      "Training reward": -4838.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.365242804143173,
+      "Mean loss": 7.049771829887673
+    },
+    {
+      "Episode": 26,
+      "Training reward": -4522.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.3604946476893118,
+      "Mean loss": 7.085543504783085
+    },
+    {
+      "Episode": 27,
+      "Training reward": -2322.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.35580821726935075,
+      "Mean loss": 6.9188028706444635
+    },
+    {
+      "Episode": 28,
+      "Training reward": -5370.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.35118271044484917,
+      "Mean loss": 7.391957441965739
+    },
+    {
+      "Episode": 29,
+      "Training reward": -2930.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.3466173352090661,
+      "Mean loss": 8.070109952579845
+    },
+    {
+      "Episode": 30,
+      "Training reward": -2926.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.34211130985134824,
+      "Mean loss": 7.174083002976009,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 31,
+      "Training reward": -1866.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.3376638628232807,
+      "Mean loss": 8.342189709345499
+    },
+    {
+      "Episode": 32,
+      "Training reward": -1980.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.33327423260657807,
+      "Mean loss": 6.679444758097331
+    },
+    {
+      "Episode": 33,
+      "Training reward": -582.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.32894166758269255,
+      "Mean loss": 7.7473636120557785
+    },
+    {
+      "Episode": 34,
+      "Training reward": -1382.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.32466542590411757,
+      "Mean loss": 7.298964420954387
+    },
+    {
+      "Episode": 35,
+      "Training reward": -4594.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.320444775367364,
+      "Mean loss": 7.003305537360055
+    },
+    {
+      "Episode": 36,
+      "Training reward": -2814.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.3162789932875883,
+      "Mean loss": 7.060481565969962
+    },
+    {
+      "Episode": 37,
+      "Training reward": -1318.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.3121673663748496,
+      "Mean loss": 6.809552086251123
+    },
+    {
+      "Episode": 38,
+      "Training reward": -184.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.30810919061197656,
+      "Mean loss": 9.338082722255162
+    },
+    {
+      "Episode": 39,
+      "Training reward": -778.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.3041037711340209,
+      "Mean loss": 6.638183624656112
+    },
+    {
+      "Episode": 40,
+      "Training reward": -1006.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.3001504221092786,
+      "Mean loss": 7.766709114824023,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 41,
+      "Training reward": -1478.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.296248466621858,
+      "Mean loss": 7.028839636732031
+    },
+    {
+      "Episode": 42,
+      "Training reward": -683.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.2923972365557738,
+      "Mean loss": 5.4430268208185835
+    },
+    {
+      "Episode": 43,
+      "Training reward": -1519.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.28859607248054875,
+      "Mean loss": 5.80843850699338
+    },
+    {
+      "Episode": 44,
+      "Training reward": -828.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.28484432353830164,
+      "Mean loss": 7.942978363770705
+    },
+    {
+      "Episode": 45,
+      "Training reward": -1693.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.28114134733230367,
+      "Mean loss": 6.952907353639603
+    },
+    {
+      "Episode": 46,
+      "Training reward": -1562.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.27748650981698375,
+      "Mean loss": 7.28688300980462
+    },
+    {
+      "Episode": 47,
+      "Training reward": -2798.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.27387918518936294,
+      "Mean loss": 7.052022376230785
+    },
+    {
+      "Episode": 48,
+      "Training reward": -1874.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.27031875578190123,
+      "Mean loss": 6.875895553165012
+    },
+    {
+      "Episode": 49,
+      "Training reward": -3110.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.2668046119567365,
+      "Mean loss": 6.636262212480817
+    },
+    {
+      "Episode": 50,
+      "Training reward": -431.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.26333615200129895,
+      "Mean loss": 6.546809885236952,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 51,
+      "Training reward": -5942.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.25991278202528206,
+      "Mean loss": 7.710066318511963
+    },
+    {
+      "Episode": 52,
+      "Training reward": -2258.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.25653391585895335,
+      "Mean loss": 6.102656032357897
+    },
+    {
+      "Episode": 53,
+      "Training reward": -1438.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.253198974952787,
+      "Mean loss": 6.999334291175559
+    },
+    {
+      "Episode": 54,
+      "Training reward": -3882.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.24990738827840073,
+      "Mean loss": 6.522528954914638
+    },
+    {
+      "Episode": 55,
+      "Training reward": -573.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.24665859223078151,
+      "Mean loss": 8.507584929466248
+    },
+    {
+      "Episode": 56,
+      "Training reward": -1476.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.24345203053178135,
+      "Mean loss": 6.809759456377763
+    },
+    {
+      "Episode": 57,
+      "Training reward": -1930.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.2402871541348682,
+      "Mean loss": 7.14955398440361
+    },
+    {
+      "Episode": 58,
+      "Training reward": -4718.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.2371634211311149,
+      "Mean loss": 6.629371353558132
+    },
+    {
+      "Episode": 59,
+      "Training reward": -2719.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.23408029665641042,
+      "Mean loss": 7.853427520165076
+    },
+    {
+      "Episode": 60,
+      "Training reward": -2726.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.23103725279987708,
+      "Mean loss": 7.698164259945905,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 61,
+      "Training reward": -870.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.22803376851347867,
+      "Mean loss": 6.019128348146166
+    },
+    {
+      "Episode": 62,
+      "Training reward": -1050.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.22506932952280345,
+      "Mean loss": 7.800300893960176
+    },
+    {
+      "Episode": 63,
+      "Training reward": -2690.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.222143428239007,
+      "Mean loss": 7.548225445406778
+    },
+    {
+      "Episode": 64,
+      "Training reward": -1899.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.2192555636718999,
+      "Mean loss": 7.5624530498798075
+    },
+    {
+      "Episode": 65,
+      "Training reward": -1074.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.2164052413441652,
+      "Mean loss": 6.325299850531986
+    },
+    {
+      "Episode": 66,
+      "Training reward": -3803.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.21359197320669107,
+      "Mean loss": 7.736176252365112
+    },
+    {
+      "Episode": 67,
+      "Training reward": -3485.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.21081527755500407,
+      "Mean loss": 7.774326520807603
+    },
+    {
+      "Episode": 68,
+      "Training reward": -350.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.20807467894678902,
+      "Mean loss": 6.729253916513352
+    },
+    {
+      "Episode": 69,
+      "Training reward": -1866.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.20536970812048075,
+      "Mean loss": 8.323467688901085
+    },
+    {
+      "Episode": 70,
+      "Training reward": -1510.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.2026999019149145,
+      "Mean loss": 7.9127476921787965,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 71,
+      "Training reward": 138.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.20006480319002062,
+      "Mean loss": 6.440051078796387
+    },
+    {
+      "Episode": 72,
+      "Training reward": -3341.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.19746396074855035,
+      "Mean loss": 7.295245163970524
+    },
+    {
+      "Episode": 73,
+      "Training reward": -400.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.19489692925881918,
+      "Mean loss": 6.769578549596998
+    },
+    {
+      "Episode": 74,
+      "Training reward": -14867.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.19236326917845453,
+      "Mean loss": 7.138190587361653
+    },
+    {
+      "Episode": 75,
+      "Training reward": -1516.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.18986254667913463,
+      "Mean loss": 9.048413916638022
+    },
+    {
+      "Episode": 76,
+      "Training reward": -4543.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.18739433357230587,
+      "Mean loss": 8.13250622484419
+    },
+    {
+      "Episode": 77,
+      "Training reward": -2460.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1849582072358659,
+      "Mean loss": 8.385241079330445
+    },
+    {
+      "Episode": 78,
+      "Training reward": -3394.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.18255375054179965,
+      "Mean loss": 7.806676449599089
+    },
+    {
+      "Episode": 79,
+      "Training reward": -9406.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.18018055178475623,
+      "Mean loss": 8.508141704968043
+    },
+    {
+      "Episode": 80,
+      "Training reward": -1575.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1778382046115544,
+      "Mean loss": 8.532007972399393,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 81,
+      "Training reward": -3370.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.1755263079516042,
+      "Mean loss": 9.202671144689832
+    },
+    {
+      "Episode": 82,
+      "Training reward": -3284.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.17324446594823334,
+      "Mean loss": 8.995521903038025
+    },
+    {
+      "Episode": 83,
+      "Training reward": -1688.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1709922878909063,
+      "Mean loss": 8.764178680336993
+    },
+    {
+      "Episode": 84,
+      "Training reward": -2223.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1687693881483245,
+      "Mean loss": 10.439888954162598
+    },
+    {
+      "Episode": 85,
+      "Training reward": -977.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1665753861023963,
+      "Mean loss": 10.051937212546667
+    },
+    {
+      "Episode": 86,
+      "Training reward": -216.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.16440990608306513,
+      "Mean loss": 8.765263438224792
+    },
+    {
+      "Episode": 87,
+      "Training reward": -3994.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.16227257730398528,
+      "Mean loss": 9.84290643091555
+    },
+    {
+      "Episode": 88,
+      "Training reward": -286.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1601630337990335,
+      "Mean loss": 8.949802827835082
+    },
+    {
+      "Episode": 89,
+      "Training reward": -428.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.15808091435964605,
+      "Mean loss": 9.722749322652817
+    },
+    {
+      "Episode": 90,
+      "Training reward": 138.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.15602586247297065,
+      "Mean loss": 12.869018395741781,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 91,
+      "Training reward": -773.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.15399752626082203,
+      "Mean loss": 9.610404287065778
+    },
+    {
+      "Episode": 92,
+      "Training reward": -2652.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.15199555841943133,
+      "Mean loss": 9.941285830277662
+    },
+    {
+      "Episode": 93,
+      "Training reward": -730.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.15001961615997872,
+      "Mean loss": 9.653110243656018
+    },
+    {
+      "Episode": 94,
+      "Training reward": 152.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.148069361149899,
+      "Mean loss": 9.459326648712159
+    },
+    {
+      "Episode": 95,
+      "Training reward": -175.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1461444594549503,
+      "Mean loss": 10.027233873094831
+    },
+    {
+      "Episode": 96,
+      "Training reward": -1118.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.14424458148203595,
+      "Mean loss": 9.09680082179882
+    },
+    {
+      "Episode": 97,
+      "Training reward": -234.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.14236940192276948,
+      "Mean loss": 9.183531262657858
+    },
+    {
+      "Episode": 98,
+      "Training reward": -1507.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.14051859969777347,
+      "Mean loss": 10.488519643482409
+    },
+    {
+      "Episode": 99,
+      "Training reward": -2783.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.13869185790170244,
+      "Mean loss": 7.1127034823099775
+    },
+    {
+      "Episode": 100,
+      "Training reward": -6482.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.1368888637489803,
+      "Mean loss": 9.745357777391161,
+      "Greedy deliveries": 3,
+      "Greedy steps": 19
+    },
+    {
+      "Episode": 101,
+      "Training reward": -12238.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.13510930852024355,
+      "Mean loss": 9.807853009965685
+    },
+    {
+      "Episode": 102,
+      "Training reward": -1750.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.13335288750948038,
+      "Mean loss": 10.543561475617546
+    },
+    {
+      "Episode": 103,
+      "Training reward": -682.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.13161929997185715,
+      "Mean loss": 9.97733211517334
+    },
+    {
+      "Episode": 104,
+      "Training reward": 38.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.12990824907222298,
+      "Mean loss": 10.54055152620588
+    },
+    {
+      "Episode": 105,
+      "Training reward": -1694.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1282194418342841,
+      "Mean loss": 8.967373405184064
+    },
+    {
+      "Episode": 106,
+      "Training reward": -1203.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1265525890904384,
+      "Mean loss": 9.637240678071976
+    },
+    {
+      "Episode": 107,
+      "Training reward": -1907.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.1249074054322627,
+      "Mean loss": 10.197185643513997
+    },
+    {
+      "Episode": 108,
+      "Training reward": -29.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.12328360916164328,
+      "Mean loss": 10.278037105287824
+    },
+    {
+      "Episode": 109,
+      "Training reward": -1782.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.12168092224254191,
+      "Mean loss": 11.445830379213605
+    },
+    {
+      "Episode": 110,
+      "Training reward": -4942.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.12009907025338887,
+      "Mean loss": 10.71929246407968,
+      "Greedy deliveries": 2,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 111,
+      "Training reward": 205.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.11853778234009481,
+      "Mean loss": 11.23613303899765
+    },
+    {
+      "Episode": 112,
+      "Training reward": -189.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.11699679116967358,
+      "Mean loss": 11.893506590525309
+    },
+    {
+      "Episode": 113,
+      "Training reward": -24.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.11547583288446782,
+      "Mean loss": 9.694895844710501
+    },
+    {
+      "Episode": 114,
+      "Training reward": -2889.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.11397464705696973,
+      "Mean loss": 12.269330310821534
+    },
+    {
+      "Episode": 115,
+      "Training reward": -5054.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.11249297664522913,
+      "Mean loss": 12.313092640468053
+    },
+    {
+      "Episode": 116,
+      "Training reward": -970.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.11103056794884116,
+      "Mean loss": 10.070565753512913
+    },
+    {
+      "Episode": 117,
+      "Training reward": 348.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.10958717056550621,
+      "Mean loss": 9.856364965438843
+    },
+    {
+      "Episode": 118,
+      "Training reward": -1066.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.10816253734815463,
+      "Mean loss": 9.971024819782802
+    },
+    {
+      "Episode": 119,
+      "Training reward": -474.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.10675642436262862,
+      "Mean loss": 11.247373421986898
+    },
+    {
+      "Episode": 120,
+      "Training reward": -422.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.10536859084591445,
+      "Mean loss": 9.575108136449542,
+      "Greedy deliveries": 2,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 121,
+      "Training reward": -11238.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.10399879916491755,
+      "Mean loss": 10.73326358795166
+    },
+    {
+      "Episode": 122,
+      "Training reward": -3498.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.10264681477577363,
+      "Mean loss": 11.09274009068807
+    },
+    {
+      "Episode": 123,
+      "Training reward": -140.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.10131240618368857,
+      "Mean loss": 13.19385832006281
+    },
+    {
+      "Episode": 124,
+      "Training reward": -1099.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09999534490330061,
+      "Mean loss": 11.46094673871994
+    },
+    {
+      "Episode": 125,
+      "Training reward": -147.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09869540541955771,
+      "Mean loss": 11.456766041842373
+    },
+    {
+      "Episode": 126,
+      "Training reward": -2526.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.09741236514910345,
+      "Mean loss": 9.803546181746892
+    },
+    {
+      "Episode": 127,
+      "Training reward": -1876.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09614600440216511,
+      "Mean loss": 12.417841291427612
+    },
+    {
+      "Episode": 128,
+      "Training reward": -6819.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09489610634493696,
+      "Mean loss": 10.012136618296305
+    },
+    {
+      "Episode": 129,
+      "Training reward": 232.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09366245696245278,
+      "Mean loss": 8.249033689498901
+    },
+    {
+      "Episode": 130,
+      "Training reward": -4142.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09244484502194089,
+      "Mean loss": 9.760085972872647,
+      "Greedy deliveries": 3,
+      "Greedy steps": 19
+    },
+    {
+      "Episode": 131,
+      "Training reward": -3381.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09124306203665566,
+      "Mean loss": 11.327752590179443
+    },
+    {
+      "Episode": 132,
+      "Training reward": -4211.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.09005690223017913,
+      "Mean loss": 10.828984826803207
+    },
+    {
+      "Episode": 133,
+      "Training reward": 185.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.0888861625011868,
+      "Mean loss": 12.675286650657654
+    },
+    {
+      "Episode": 134,
+      "Training reward": 267.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.08773064238867138,
+      "Mean loss": 10.543902587890624
+    },
+    {
+      "Episode": 135,
+      "Training reward": -754.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.08659014403761865,
+      "Mean loss": 11.13432162148612
+    },
+    {
+      "Episode": 136,
+      "Training reward": -7482.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.0854644721651296,
+      "Mean loss": 11.609758730287906
+    },
+    {
+      "Episode": 137,
+      "Training reward": 371.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.08435343402698292,
+      "Mean loss": 11.470932102203369
+    },
+    {
+      "Episode": 138,
+      "Training reward": -1274.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.08325683938463214,
+      "Mean loss": 12.193228687558856
+    },
+    {
+      "Episode": 139,
+      "Training reward": 45.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.08217450047263192,
+      "Mean loss": 13.946640809377035
+    },
+    {
+      "Episode": 140,
+      "Training reward": -1320.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.08110623196648771,
+      "Mean loss": 12.313003319960375,
+      "Greedy deliveries": 3,
+      "Greedy steps": 23
+    },
+    {
+      "Episode": 141,
+      "Training reward": -320.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.08005185095092336,
+      "Mean loss": 9.509482185045878
+    },
+    {
+      "Episode": 142,
+      "Training reward": -7234.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.07901117688856137,
+      "Mean loss": 11.55255001562613
+    },
+    {
+      "Episode": 143,
+      "Training reward": -1380.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07798403158901006,
+      "Mean loss": 14.43718773978097
+    },
+    {
+      "Episode": 144,
+      "Training reward": 280.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07697023917835293,
+      "Mean loss": 9.775156497955322
+    },
+    {
+      "Episode": 145,
+      "Training reward": -5907.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07596962606903435,
+      "Mean loss": 10.380381620847261
+    },
+    {
+      "Episode": 146,
+      "Training reward": -289.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.0749820209301369,
+      "Mean loss": 11.205784818400508
+    },
+    {
+      "Episode": 147,
+      "Training reward": 175.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07400725465804511,
+      "Mean loss": 11.834624926249186
+    },
+    {
+      "Episode": 148,
+      "Training reward": 333.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07304516034749052,
+      "Mean loss": 11.980373791285924
+    },
+    {
+      "Episode": 149,
+      "Training reward": 356.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07209557326297315,
+      "Mean loss": 13.201542218526205
+    },
+    {
+      "Episode": 150,
+      "Training reward": 381.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07115833081055449,
+      "Mean loss": 11.462355804443359,
+      "Greedy deliveries": 3,
+      "Greedy steps": 18
+    },
+    {
+      "Episode": 151,
+      "Training reward": 54.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.07023327251001729,
+      "Mean loss": 13.129165172576904
+    },
+    {
+      "Episode": 152,
+      "Training reward": 77.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06932023996738707,
+      "Mean loss": 11.235235015551249
+    },
+    {
+      "Episode": 153,
+      "Training reward": -384.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06841907684781103,
+      "Mean loss": 11.352120295814846
+    },
+    {
+      "Episode": 154,
+      "Training reward": 161.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06752962884878949,
+      "Mean loss": 12.215907243581919
+    },
+    {
+      "Episode": 155,
+      "Training reward": 354.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06665174367375522,
+      "Mean loss": 14.193355560302734
+    },
+    {
+      "Episode": 156,
+      "Training reward": -427.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.0657852710059964,
+      "Mean loss": 13.164067792892457
+    },
+    {
+      "Episode": 157,
+      "Training reward": -133.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06493006248291845,
+      "Mean loss": 13.69785385131836
+    },
+    {
+      "Episode": 158,
+      "Training reward": -758.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.0640859716706405,
+      "Mean loss": 12.380645649773735
+    },
+    {
+      "Episode": 159,
+      "Training reward": -234.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06325285403892218,
+      "Mean loss": 10.868513902028402
+    },
+    {
+      "Episode": 160,
+      "Training reward": 359.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06243056693641619,
+      "Mean loss": 11.671989849635533,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 161,
+      "Training reward": -2454.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06161896956624278,
+      "Mean loss": 10.919451981782913
+    },
+    {
+      "Episode": 162,
+      "Training reward": -450.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06081792296188162,
+      "Mean loss": 11.209353157452174
+    },
+    {
+      "Episode": 163,
+      "Training reward": 302.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06002728996337716,
+      "Mean loss": 11.351772367954254
+    },
+    {
+      "Episode": 164,
+      "Training reward": -949.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.586796045303345
+    },
+    {
+      "Episode": 165,
+      "Training reward": -327.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.579099074653957
+    },
+    {
+      "Episode": 166,
+      "Training reward": -4654.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.626536216054644
+    },
+    {
+      "Episode": 167,
+      "Training reward": -274.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.205910270864313
+    },
+    {
+      "Episode": 168,
+      "Training reward": -100.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.06122316013683
+    },
+    {
+      "Episode": 169,
+      "Training reward": -290.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.114139000574747
+    },
+    {
+      "Episode": 170,
+      "Training reward": -2.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.201169872283936,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 171,
+      "Training reward": -7414.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.852615526744298
+    },
+    {
+      "Episode": 172,
+      "Training reward": -2774.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.875498754006845
+    },
+    {
+      "Episode": 173,
+      "Training reward": -124.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.020906241043754
+    },
+    {
+      "Episode": 174,
+      "Training reward": -1344.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.355697984280793
+    },
+    {
+      "Episode": 175,
+      "Training reward": -1670.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.106354355812073
+    },
+    {
+      "Episode": 176,
+      "Training reward": -1266.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.857952153241193
+    },
+    {
+      "Episode": 177,
+      "Training reward": -3922.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.77586841583252
+    },
+    {
+      "Episode": 178,
+      "Training reward": -534.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.634222595779985
+    },
+    {
+      "Episode": 179,
+      "Training reward": -9978.0,
+      "Training deliveries": 0,
+      "Epsilon": 0.06,
+      "Mean loss": 12.51771513053349
+    },
+    {
+      "Episode": 180,
+      "Training reward": 128.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.350815296173096,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 181,
+      "Training reward": -3316.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.163595128942418
+    },
+    {
+      "Episode": 182,
+      "Training reward": -25.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.944129907167875
+    },
+    {
+      "Episode": 183,
+      "Training reward": 140.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.304748821258546
+    },
+    {
+      "Episode": 184,
+      "Training reward": -7158.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.8544293862802
+    },
+    {
+      "Episode": 185,
+      "Training reward": -3674.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.313927224704198
+    },
+    {
+      "Episode": 186,
+      "Training reward": -446.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.063723634790492
+    },
+    {
+      "Episode": 187,
+      "Training reward": -241.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.83897232055664
+    },
+    {
+      "Episode": 188,
+      "Training reward": 383.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 9.863251209259033
+    },
+    {
+      "Episode": 189,
+      "Training reward": -7566.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.271305969783239
+    },
+    {
+      "Episode": 190,
+      "Training reward": -10694.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.184436525617327,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 191,
+      "Training reward": -1514.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.263121145742911
+    },
+    {
+      "Episode": 192,
+      "Training reward": -814.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.23896256514958
+    },
+    {
+      "Episode": 193,
+      "Training reward": -378.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.272501150767008
+    },
+    {
+      "Episode": 194,
+      "Training reward": -286.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 12.49457047666822
+    },
+    {
+      "Episode": 195,
+      "Training reward": -3882.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.78632155171147
+    },
+    {
+      "Episode": 196,
+      "Training reward": 373.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.68578872680664
+    },
+    {
+      "Episode": 197,
+      "Training reward": -834.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 12.879631212779454
+    },
+    {
+      "Episode": 198,
+      "Training reward": -5982.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.222816273018166
+    },
+    {
+      "Episode": 199,
+      "Training reward": -4926.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.31050876208714
+    },
+    {
+      "Episode": 200,
+      "Training reward": -447.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.983171343803406,
+      "Greedy deliveries": 3,
+      "Greedy steps": 19
+    },
+    {
+      "Episode": 201,
+      "Training reward": -1529.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.263649340029117
+    },
+    {
+      "Episode": 202,
+      "Training reward": -4946.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.076691998375786
+    },
+    {
+      "Episode": 203,
+      "Training reward": -466.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.257011362484523
+    },
+    {
+      "Episode": 204,
+      "Training reward": -121.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.081293605622792
+    },
+    {
+      "Episode": 205,
+      "Training reward": -54.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.627675851186117
+    },
+    {
+      "Episode": 206,
+      "Training reward": 386.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.713003540039063
+    },
+    {
+      "Episode": 207,
+      "Training reward": 208.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.676563349637119
+    },
+    {
+      "Episode": 208,
+      "Training reward": -182.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.787157900193158
+    },
+    {
+      "Episode": 209,
+      "Training reward": -8538.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 11.706132973943438
+    },
+    {
+      "Episode": 210,
+      "Training reward": 257.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.505386670430502,
+      "Greedy deliveries": 2,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 211,
+      "Training reward": 362.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.54352912902832
+    },
+    {
+      "Episode": 212,
+      "Training reward": 363.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.814026832580566
+    },
+    {
+      "Episode": 213,
+      "Training reward": -945.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.677046585083009
+    },
+    {
+      "Episode": 214,
+      "Training reward": 391.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.108118772506714
+    },
+    {
+      "Episode": 215,
+      "Training reward": 373.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.349905395507813
+    },
+    {
+      "Episode": 216,
+      "Training reward": -8982.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.774423634564435
+    },
+    {
+      "Episode": 217,
+      "Training reward": 272.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.430682563781739
+    },
+    {
+      "Episode": 218,
+      "Training reward": 286.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.863811683654784
+    },
+    {
+      "Episode": 219,
+      "Training reward": 367.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.27884225845337
+    },
+    {
+      "Episode": 220,
+      "Training reward": 356.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.966141319274902,
+      "Greedy deliveries": 2,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 221,
+      "Training reward": 248.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.83715001742045
+    },
+    {
+      "Episode": 222,
+      "Training reward": 330.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.527845700581869
+    },
+    {
+      "Episode": 223,
+      "Training reward": 381.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.71024055480957
+    },
+    {
+      "Episode": 224,
+      "Training reward": 367.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.438292312622071
+    },
+    {
+      "Episode": 225,
+      "Training reward": 357.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.01442281405131
+    },
+    {
+      "Episode": 226,
+      "Training reward": 391.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.4754638671875
+    },
+    {
+      "Episode": 227,
+      "Training reward": 373.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.74035062789917
+    },
+    {
+      "Episode": 228,
+      "Training reward": 365.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.959261989593506
+    },
+    {
+      "Episode": 229,
+      "Training reward": -5662.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.225580709951895
+    },
+    {
+      "Episode": 230,
+      "Training reward": 285.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.842131614685059,
+      "Greedy deliveries": 3,
+      "Greedy steps": 17
+    },
+    {
+      "Episode": 231,
+      "Training reward": 377.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.284379959106445
+    },
+    {
+      "Episode": 232,
+      "Training reward": 386.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.558429718017578
+    },
+    {
+      "Episode": 233,
+      "Training reward": 251.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.374003505706787
+    },
+    {
+      "Episode": 234,
+      "Training reward": -19.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 10.819725232965807
+    },
+    {
+      "Episode": 235,
+      "Training reward": 355.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.025194962819418
+    },
+    {
+      "Episode": 236,
+      "Training reward": -2353.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.216118419871611
+    },
+    {
+      "Episode": 237,
+      "Training reward": -1322.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 14.097953619780364
+    },
+    {
+      "Episode": 238,
+      "Training reward": -266.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.984795366014753
+    },
+    {
+      "Episode": 239,
+      "Training reward": -2301.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.100587685902914
+    },
+    {
+      "Episode": 240,
+      "Training reward": -660.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.846948305765787,
+      "Greedy deliveries": 3,
+      "Greedy steps": 19
+    },
+    {
+      "Episode": 241,
+      "Training reward": -1550.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 13.874111294746399
+    },
+    {
+      "Episode": 242,
+      "Training reward": -2944.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.429612583584255
+    },
+    {
+      "Episode": 243,
+      "Training reward": 377.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.139394283294678
+    },
+    {
+      "Episode": 244,
+      "Training reward": 372.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.84197998046875
+    },
+    {
+      "Episode": 245,
+      "Training reward": -20.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.25010138291579
+    },
+    {
+      "Episode": 246,
+      "Training reward": 381.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 9.633829498291016
+    },
+    {
+      "Episode": 247,
+      "Training reward": 277.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.356999492645263
+    },
+    {
+      "Episode": 248,
+      "Training reward": 190.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.761019388834635
+    },
+    {
+      "Episode": 249,
+      "Training reward": -735.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.36324728102911
+    },
+    {
+      "Episode": 250,
+      "Training reward": 167.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.580361366271973,
+      "Greedy deliveries": 3,
+      "Greedy steps": 20
+    },
+    {
+      "Episode": 251,
+      "Training reward": -3110.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.607804457346598
+    },
+    {
+      "Episode": 252,
+      "Training reward": 57.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.034341017405191
+    },
+    {
+      "Episode": 253,
+      "Training reward": -7610.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 15.005631376195836
+    },
+    {
+      "Episode": 254,
+      "Training reward": 138.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.543400083269391
+    },
+    {
+      "Episode": 255,
+      "Training reward": 381.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 11.833330273628235
+    },
+    {
+      "Episode": 256,
+      "Training reward": -10390.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 14.663737722805568
+    },
+    {
+      "Episode": 257,
+      "Training reward": -822.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.933675493512835
+    },
+    {
+      "Episode": 258,
+      "Training reward": -5581.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.600169128841824
+    },
+    {
+      "Episode": 259,
+      "Training reward": 377.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.776346921920776
+    },
+    {
+      "Episode": 260,
+      "Training reward": -1398.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 15.42647157396589,
+      "Greedy deliveries": 1,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 261,
+      "Training reward": -456.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 12.998689834888165
+    },
+    {
+      "Episode": 262,
+      "Training reward": 385.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.25186767578125
+    },
+    {
+      "Episode": 263,
+      "Training reward": -374.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 14.358572624347827
+    },
+    {
+      "Episode": 264,
+      "Training reward": -277.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.81612253189087
+    },
+    {
+      "Episode": 265,
+      "Training reward": -654.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 14.684715850012642
+    },
+    {
+      "Episode": 266,
+      "Training reward": 335.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 20.349403222401936
+    },
+    {
+      "Episode": 267,
+      "Training reward": 262.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.259079138437908
+    },
+    {
+      "Episode": 268,
+      "Training reward": -4735.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.051083891015304
+    },
+    {
+      "Episode": 269,
+      "Training reward": -910.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 13.901002883911133
+    },
+    {
+      "Episode": 270,
+      "Training reward": 370.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.891868019104002,
+      "Greedy deliveries": 3,
+      "Greedy steps": 19
+    },
+    {
+      "Episode": 271,
+      "Training reward": -11357.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.104008720034646
+    },
+    {
+      "Episode": 272,
+      "Training reward": -786.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.97048956155777
+    },
+    {
+      "Episode": 273,
+      "Training reward": 363.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.74215030670166
+    },
+    {
+      "Episode": 274,
+      "Training reward": 172.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.181597995758057
+    },
+    {
+      "Episode": 275,
+      "Training reward": -1469.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.197977989912033
+    },
+    {
+      "Episode": 276,
+      "Training reward": -43.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.47028465270996
+    },
+    {
+      "Episode": 277,
+      "Training reward": -699.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.48520607418484
+    },
+    {
+      "Episode": 278,
+      "Training reward": -3176.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.127575533730644
+    },
+    {
+      "Episode": 279,
+      "Training reward": -539.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.03522691272554
+    },
+    {
+      "Episode": 280,
+      "Training reward": -1940.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.843488136927288,
+      "Greedy deliveries": 1,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 281,
+      "Training reward": -234.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.577509668138292
+    },
+    {
+      "Episode": 282,
+      "Training reward": -1231.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.211312874503758
+    },
+    {
+      "Episode": 283,
+      "Training reward": -335.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.293352200434757
+    },
+    {
+      "Episode": 284,
+      "Training reward": -9583.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 17.109008049964906
+    },
+    {
+      "Episode": 285,
+      "Training reward": -8690.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 16.3418137938888
+    },
+    {
+      "Episode": 286,
+      "Training reward": -4283.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.49427868769719
+    },
+    {
+      "Episode": 287,
+      "Training reward": -17446.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 15.059661812252468
+    },
+    {
+      "Episode": 288,
+      "Training reward": -532.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.4541597366333
+    },
+    {
+      "Episode": 289,
+      "Training reward": -574.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 14.774131911141533
+    },
+    {
+      "Episode": 290,
+      "Training reward": -11406.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 17.269464863671196,
+      "Greedy deliveries": 2,
+      "Greedy steps": 110
+    },
+    {
+      "Episode": 291,
+      "Training reward": -16230.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 17.293466448783875
+    },
+    {
+      "Episode": 292,
+      "Training reward": -2780.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 15.153597195943197
+    },
+    {
+      "Episode": 293,
+      "Training reward": -16018.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 18.476310588695384
+    },
+    {
+      "Episode": 294,
+      "Training reward": -2889.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 17.567177658081054
+    },
+    {
+      "Episode": 295,
+      "Training reward": -12654.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 17.587134255303276
+    },
+    {
+      "Episode": 296,
+      "Training reward": -12654.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 18.765817880630493
+    },
+    {
+      "Episode": 297,
+      "Training reward": -414.0,
+      "Training deliveries": 2,
+      "Epsilon": 0.06,
+      "Mean loss": 18.656301427770543
+    },
+    {
+      "Episode": 298,
+      "Training reward": -1330.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 19.07092251096453
+    },
+    {
+      "Episode": 299,
+      "Training reward": 377.0,
+      "Training deliveries": 3,
+      "Epsilon": 0.06,
+      "Mean loss": 16.482830286026
+    },
+    {
+      "Episode": 300,
+      "Training reward": -7738.0,
+      "Training deliveries": 1,
+      "Epsilon": 0.06,
+      "Mean loss": 18.546775545392716,
+      "Greedy deliveries": 0,
+      "Greedy steps": 110
+    }
+  ]
+}
