@@ -8,6 +8,7 @@ from simulation_v3 import HybridSimulation
 import simulation_v4 as auction_lab
 import simulation_v5 as moving_lab
 import benchmark_v6 as benchmark
+from dynamic_tasks import DynamicTaskSimulation
 from copy import deepcopy
 
 HYBRID = "MADQN + A* recovery"
@@ -90,7 +91,7 @@ def chart(run):
     fig.update_layout(height=600, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
     return fig
 
-PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Performance comparison','Saved notebook results','Project notes']
+PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Performance comparison','Saved notebook results','Project notes']
 st.sidebar.title('MultiRobot')
 st.sidebar.caption('Warehouse Research Studio · V7')
 page=st.sidebar.radio('Workspace',PAGES,key='workspace_v7')
@@ -103,13 +104,15 @@ if page != 'Moving obstacles':
     st.session_state.moving_play=False
 if page != 'Live simulation':
     st.session_state.running=False
+if page != 'Dynamic tasks':
+    st.session_state.dispatch_play=False
 
 if page == 'Overview':
     st.markdown('''<div class="hero"><div class="lab-eyebrow">MULTIROBOT INTELLIGENCE / RESEARCH STUDIO</div><h1>Autonomous multi-robot<br>warehouse coordination</h1><p>Explore coordinated robot navigation, learned policies, task allocation and dynamic path replanning in a reproducible 10 × 10 warehouse. Run experiments and compare measured outcomes.</p><div class="hero-foot">Path planning &nbsp;·&nbsp; Reinforcement learning &nbsp;·&nbsp; Task allocation</div></div>''',unsafe_allow_html=True)
     a,b,c=st.columns(3)
     a.metric('Warehouse grid','10 × 10'); b.metric('Robots',3); c.metric('Benchmark algorithms',3)
     st.subheader('Research modules')
-    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes')]
+    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks')]
     def navigate(target):
         st.session_state.workspace_v7=target
     for i in range(0,len(modules),2):
@@ -362,6 +365,99 @@ elif page == 'Moving obstacles':
         st.caption('Original fixed scenarios; no training, no modification of saved weights. Results do not establish safety in arbitrary or continuous physical environments.')
     moving_live()
 
+elif page == 'Dynamic tasks':
+    heading('07 / ONLINE DISPATCH','Dynamic task execution','Live priority auction, pickup and delivery, and dynamic obstacle replanning')
+    st.info('New integrated A* experiment: tasks can arrive while robots are busy. Free robots bid using A* pickup distance; queued jobs are processed by priority. In-progress deliveries are not interrupted. This is a separate planner, not MADQN inference.')
+    a,b=st.columns(2)
+    auto=a.checkbox('Automatic emergency task at step 3',value=True,key='dispatch_auto')
+    obs=b.checkbox('Automatic obstacle changes at steps 4 and 8',value=True,key='dispatch_obs')
+    st.caption('Change these settings and click Reset to start a new experiment. Pause to add a custom task or move an obstacle without resetting the current run.')
+    if 'dispatch_run' not in st.session_state:
+        st.session_state.dispatch_run=DynamicTaskSimulation(auto,obs)
+        st.session_state.dispatch_play=False
+    speed=st.sidebar.select_slider('Dispatch playback speed',['Slow','Normal','Fast'],value='Normal',key='dispatch_speed')
+    interval={'Slow':1.0,'Normal':0.5,'Fast':0.2}[speed]
+    @st.fragment(run_every=interval if st.session_state.get('dispatch_play',False) else None)
+    def dispatch_live():
+        run=st.session_state.dispatch_run
+        if st.session_state.dispatch_play and not run.done: run.step()
+        if run.done and st.session_state.dispatch_play:
+            st.session_state.dispatch_play=False;st.rerun()
+        a,b,c,d=st.columns(4)
+        a.metric('Deliveries',f'{run.delivered}/{len(run.jobs)}');b.metric('Queued tasks',run.pending)
+        c.metric('Steps',run.steps);d.metric('Safety stops',run.conflicts)
+        st.progress(run.delivered/len(run.jobs),text=f'{run.delivered} of {len(run.jobs)} arrived tasks delivered')
+        left,right=st.columns([1.65,1],gap='large')
+        with left:
+            st.subheader('Warehouse map')
+            fig=go.Figure(go.Heatmap(z=sim.warehouse,zmin=0,zmax=1,colorscale=[[0,'#edf2f7'],[.49,'#edf2f7'],[.5,'#64748b'],[1,'#64748b']],showscale=False,xgap=2,ygap=2,hovertemplate='Row %{y}, col %{x}<extra></extra>'))
+            for n,p in run.positions.items():
+                color=COLORS[n];trace=[h[n] for h in run.history];route=run.routes.get(n)
+                fig.add_trace(go.Scatter(x=[q[1] for q in trace],y=[q[0] for q in trace],mode='lines',line=dict(color=color,width=3),opacity=.4,showlegend=False))
+                if route:
+                    plan=[p]+route if route[0]!=p else route
+                    fig.add_trace(go.Scatter(x=[q[1] for q in plan],y=[q[0] for q in plan],mode='lines',line=dict(color=color,dash='dot',width=2),showlegend=False))
+            for job in run.jobs:
+                if job['status']=='Delivered':continue
+                color=COLORS.get(job['robot'],'#7c3aed')
+                for kind,symbol in [('pickup','square-open'),('delivery','star')]:
+                    if kind=='pickup' and job['status']=='Carrying':continue
+                    q=job[kind]
+                    fig.add_trace(go.Scatter(x=[q[1]],y=[q[0]],mode='markers',marker=dict(symbol=symbol,size=16,color=color),name=f"{job['id']} {kind}",showlegend=False))
+            if run.obstacle is not None:
+                p=run.obstacle;fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers',marker=dict(symbol='x',size=22,color='#ef4444'),name='Active obstacle'))
+            for n,p in run.positions.items():
+                fig.add_trace(go.Scatter(x=[p[1]],y=[p[0]],mode='markers+text',text=[n[-1]],textposition='middle center',textfont=dict(color='white',size=13),marker=dict(size=29,color=COLORS[n],line=dict(color='white',width=2)),name=n))
+            fig.update_layout(height=590,margin=dict(l=40,r=15,t=15,b=70),xaxis=dict(title='Column',range=[-.5,9.5],dtick=1,fixedrange=True,constrain='domain'),yaxis=dict(title='Row',range=[9.5,-.5],dtick=1,scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain'),legend=dict(orientation='h',y=-.14),paper_bgcolor='rgba(0,0,0,0)')
+            st.plotly_chart(fig,width='stretch',config={'displayModeBar':False})
+            st.caption('Squares: pickup · stars: delivery · purple: queued task · red X: active obstacle. Solid lines show executed moves; dotted lines are the latest tentative routes, replanned next tick.')
+        with right:
+            st.subheader('Simulation controls')
+            x,y=st.columns(2)
+            if x.button('▶ Start',key='dispatch_start',type='primary',disabled=st.session_state.dispatch_play or run.done,width='stretch'):
+                st.session_state.dispatch_play=True;st.rerun()
+            if y.button('⏸ Pause',key='dispatch_pause',disabled=not st.session_state.dispatch_play,width='stretch'):
+                st.session_state.dispatch_play=False;st.rerun()
+            x,y=st.columns(2)
+            if x.button('Next step',key='dispatch_next',disabled=st.session_state.dispatch_play or run.done,width='stretch'):
+                run.step();st.rerun()
+            if y.button('Reset',key='dispatch_reset',width='stretch'):
+                st.session_state.dispatch_run=DynamicTaskSimulation(auto,obs);st.session_state.dispatch_play=False;st.rerun()
+            st.caption(f'Step budget: {run.max_steps} · A* movement plans: {run.planning_calls} · Total moves: {run.moves} · Active robot waits: {run.waits}')
+            st.subheader('Robot status')
+            for n,p in run.positions.items():
+                j=run.active[n]
+                st.write(f"**{n}** · {p} · {j['id']} / {j['status']}" if j else f'**{n}** · {p} · Available')
+            if run.done:
+                if run.delivered==len(run.jobs) and not run.conflicts: st.success('All arrived tasks delivered.')
+                else: st.warning('Run stopped with unfinished tasks or a safety stop.')
+            disabled=st.session_state.dispatch_play or run.steps>=run.max_steps or bool(run.conflicts)
+            st.subheader('Add a task')
+            with st.form('dispatch_task'):
+                x,y=st.columns(2)
+                pr=x.number_input('Pickup row',0,9,7,step=1);pc=y.number_input('Pickup column',0,9,3,step=1)
+                x,y=st.columns(2)
+                dr=x.number_input('Delivery row',0,9,9,step=1);dc=y.number_input('Delivery column',0,9,9,step=1)
+                priority=st.slider('Priority (5 = urgent)',1,5,5)
+                if st.form_submit_button('Add to live queue',disabled=disabled,width='stretch'):
+                    try:
+                        run.add_task((int(pr),int(pc)),(int(dr),int(dc)),int(priority));st.rerun()
+                    except ValueError as exc: st.error(str(exc))
+            with st.form('dispatch_obstacle'):
+                st.subheader('Move obstacle')
+                x,y=st.columns(2)
+                rr=x.number_input('Obstacle row',0,9,4,step=1);cc=y.number_input('Obstacle column',0,9,4,step=1)
+                if st.form_submit_button('Move & replan next step',disabled=disabled,width='stretch'):
+                    try:
+                        run.move_obstacle((int(rr),int(cc)));st.rerun()
+                    except ValueError as exc:st.error(str(exc))
+        st.subheader('Task lifecycle')
+        st.dataframe([{**j,'pickup':str(j['pickup']),'delivery':str(j['delivery'])} for j in run.jobs],hide_index=True)
+        st.subheader('Event log')
+        st.dataframe(run.events,hide_index=True)
+        st.caption('Assignment occurs at a tick boundary. Busy robots finish their current jobs; priority resolves competition for free robots and next cells. Conservative cell reservations may cause waiting or deadlocks in other layouts. Safety stops count rejected invalid joint transitions, not all avoided conflicts. This is a discrete simulation, not a physical safety guarantee.')
+    dispatch_live()
+
 elif page == 'Performance comparison':
     st.session_state.running = False
     heading('04 / PERFORMANCE LAB','Algorithm performance comparison','Matched pickup-and-delivery experiment · fresh runs · no retraining')
@@ -443,7 +539,7 @@ else:
     heading('06 / DOCUMENTATION','Project notes','Methods, sources and limitations of the research demonstrator.')
     st.markdown('''**Source:** MultiRobot_Project_Cell196.ipynb · 259 cells in the supplied version.
 
-**V7:** consolidated entry point and module overview; simulation algorithms are unchanged from V6. Run `python test_v7.py` for deterministic regression tests.
+**V7:** consolidated entry point and module overview; Original simulation modules remain unchanged; a new online dispatch module was added. Run `python test_v7.py` for deterministic regression tests.
 
 - A* demo: recovery cell 143, map from cells 179/182, movement from cell 190. Two blocked goal cells were cleared in the original demonstration copy; the training map remains unchanged.
 - MADQN: saved model selected in cell 174, original environment from cell 143, greedy inference as in cell 147. Observed conflicts count actual same-cell/swap outcomes, not blocked attempts.
@@ -451,5 +547,6 @@ else:
 - Performance comparison: new V6 matched static pickup-and-delivery benchmark, using the recovered environment and V3/V5 planning logic; shared 110-step ceiling, separate original 100-step reference.\n- Moving obstacles: CELL 131 coordinated deliveries and CELL 152 Robot 2 navigation; fixed original schedules, with separate metrics for each experiment.
 - Task auction: CELL 106/137 Manhattan bids and CELL 140 A* route planning, separate from live simulation. Equal bids use a deterministic robot-name tie-break.
 - Hybrid: CELL 147 policy followed by CELL 149C/149D recovery for Robot 2 only, using a fresh environment with restored positions, carrying flags and completion flags. Total steps include both phases. This is not a separate multi-episode benchmark.
+- Dynamic tasks: new online A* dispatch experiment with queued arrivals, priority auctions, conservative next-cell reservations and moving obstacles. Does not invoke MADQN.
 - No notebook execution, no weight modification and no model training occurs when opening this app.
 - This is a research demonstration, not an industrial robot safety controller.''')
