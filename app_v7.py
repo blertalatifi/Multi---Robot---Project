@@ -10,6 +10,7 @@ import simulation_v5 as moving_lab
 import benchmark_v6 as benchmark
 from dynamic_tasks import DynamicTaskSimulation
 import scalability as scaling_lab
+import madqn_optimization as learning_lab
 from copy import deepcopy
 
 HYBRID = "MADQN + A* recovery"
@@ -92,7 +93,7 @@ def chart(run):
     fig.update_layout(height=600, margin=dict(l=44,r=20,t=20,b=70),legend=dict(orientation='h',y=-.11,x=.5,xanchor='center'),xaxis=dict(title='Column',tickmode='linear',tick0=0,dtick=1,range=[-.5,9.5],fixedrange=True,constrain='domain',showgrid=False,zeroline=False),yaxis=dict(title='Row',tickmode='linear',tick0=0,dtick=1,range=[9.5,-.5],scaleanchor='x',scaleratio=1,fixedrange=True,constrain='domain',showgrid=False,zeroline=False),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)')
     return fig
 
-PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Scalability testing','Performance comparison','Saved notebook results','Project notes']
+PAGES = ['Overview','Live simulation','Task auction','Moving obstacles','Dynamic tasks','Scalability testing','MADQN optimization','Performance comparison','Saved notebook results','Project notes']
 st.sidebar.title('MultiRobot')
 st.sidebar.caption('Warehouse Research Studio · V7')
 page=st.sidebar.radio('Workspace',PAGES,key='workspace_v7')
@@ -113,7 +114,7 @@ if page == 'Overview':
     a,b,c=st.columns(3)
     a.metric('Warehouse grid','10 × 10'); b.metric('Robots',3); c.metric('Benchmark algorithms',3)
     st.subheader('Research modules')
-    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks'),('08','Scalability testing','Measure online A* dispatch with larger teams and warehouse maps.','Scalability testing')]
+    modules=[('01','Live simulation','Inspect A* navigation, saved MADQN inference and hybrid recovery.','Live simulation'),('02','Task auction','Assign tasks by priority and cost; inspect a planned emergency route.','Task auction'),('03','Moving obstacles','Replay the two original dynamic-obstacle experiments.','Moving obstacles'),('04','Performance comparison','Run a matched benchmark and export measured results as CSV.','Performance comparison'),('05','Research archive','Browse saved plots, logs and opt-in HTML animations.','Saved notebook results'),('06','Project notes','Read methods, original notebook references and limitations.','Project notes'),('07','Dynamic tasks','Add new tasks during execution, allocate them by priority and replan around obstacles.','Dynamic tasks'),('08','Scalability testing','Measure online A* dispatch with larger teams and warehouse maps.','Scalability testing'),('09','MADQN optimization','Compare the original and separately fine-tuned learned policies.','MADQN optimization')]
     def navigate(target):
         st.session_state.workspace_v7=target
     for i in range(0,len(modules),2):
@@ -504,6 +505,53 @@ elif page == 'Scalability testing':
         st.caption('Mean delivery steps per run = completion step minus arrival step, for completed tasks only. Active waits count active robots unable to advance in a tick. Observed conflicts are executed same-cell and swap events; safety stops are rejected invalid joint transitions. Throughput = completed deliveries per 100 simulation steps.')
         st.warning('Limited experiment: 12 tasks per run, three fixed seeds per configuration. The workload is fixed, not proportional to team size. Conservative reservations may cause waiting or deadlocks in other scenarios; results do not prove general scalability or safety.')
 
+elif page == 'MADQN optimization':
+    heading('09 / LEARNING LAB','MADQN optimization','Separate Double DQN fine-tuning · saved checkpoints · matched evaluation')
+    st.info('Fine-tuning uses the original 16-input, 5-action shared network, environment and rewards. No A* guidance or recovery is used. The original checkpoint and existing modules remain unchanged.')
+    st.caption('The best checkpoint is selected using the original training layout, not the four held-out starting configurations. All evaluations use greedy inference and the same 110-step limit.')
+    if not learning_lab.CANDIDATE.is_file() or not learning_lab.HISTORY.is_file():
+        st.warning('Candidate checkpoint or training history missing. Place the supplied files beside app_v7.py.')
+    else:
+        history=json.loads(learning_lab.HISTORY.read_text(encoding='utf-8'))
+        a,b,c=st.columns(3)
+        st.caption(f"Training seed: {history['seed']}. Checkpoint selected by deliveries, then steps, then reward on the training layout.")
+        a.metric('Additional training episodes',history['episodes'])
+        b.metric('Selected episode',history['selected_episode'])
+        c.metric('Holdout scenarios',len(learning_lab.HOLDOUT))
+        if st.button('Run MADQN evaluation',type='primary'):
+            try:
+                with st.spinner('Evaluating both saved policies…'):
+                    st.session_state.learning_rows=learning_lab.compare()
+            except Exception as exc:
+                st.session_state.pop('learning_rows',None)
+                st.error(f'Evaluation failed: {exc}')
+        rows=st.session_state.get('learning_rows')
+        if rows:
+            st.subheader('Matched evaluation results')
+            st.dataframe(rows,hide_index=True)
+            a,b=st.columns(2)
+            for col,label in zip((a,b),('Original MADQN','Fine-tuned MADQN')):
+                group=[r for r in rows if r['Policy']==label]
+                with col:
+                    st.markdown(f'**{label}**')
+                    st.metric('Original layout deliveries',f"{group[0]['Deliveries']}/3")
+                    st.metric('Original layout steps',group[0]['Steps'])
+                    st.metric('Holdout deliveries',f"{sum(r['Deliveries'] for r in group[1:])}/12")
+            fig=go.Figure()
+            for label,color in [('Original MADQN','#ef9934'),('Fine-tuned MADQN','#20a77c')]:
+                group=[r for r in rows if r['Policy']==label]
+                fig.add_trace(go.Bar(name=label,x=[r['Scenario'] for r in group],y=[r['Deliveries'] for r in group],marker_color=color))
+            fig.update_layout(title='Deliveries by scenario',barmode='group',yaxis=dict(range=[0,3.5],dtick=1),height=360,legend=dict(orientation='h',y=-.2))
+            st.plotly_chart(fig,width='stretch')
+            st.download_button('Download MADQN evaluation (CSV)',learning_lab.csv_results(rows),file_name='madqn_optimization.csv',mime='text/csv')
+        st.subheader('Recorded training history')
+        h=history['history']
+        fig=go.Figure(go.Scatter(x=[r['Episode'] for r in h],y=[r['Training reward'] for r in h],mode='lines',line=dict(color='#3478f6',width=1)))
+        fig.update_layout(title='Training reward (exploratory episodes)',xaxis_title='Episode',yaxis_title='Reward',height=330)
+        st.plotly_chart(fig,width='stretch')
+        st.warning('Original layout results are in-sample. Holdouts change only initial robot positions, not tasks or map. A single training seed and four holdout scenarios do not establish generalization. Blocked moves are counted separately from actual collisions. The original policy remains the default in Live simulation and Performance comparison.')
+        st.caption('Optional reproducible training: python madqn_optimization.py --train --episodes 300 --seed 42. This rewrites the separate candidate and training history, not the original checkpoint. Training is never started by opening this dashboard.')
+
 elif page == 'Performance comparison':
     st.session_state.running = False
     heading('04 / PERFORMANCE LAB','Algorithm performance comparison','Matched pickup-and-delivery experiment · fresh runs · no retraining')
@@ -595,5 +643,6 @@ else:
 - Hybrid: CELL 147 policy followed by CELL 149C/149D recovery for Robot 2 only, using a fresh environment with restored positions, carrying flags and completion flags. Total steps include both phases. This is not a separate multi-episode benchmark.
 - Dynamic tasks: new online A* dispatch experiment with queued arrivals, priority auctions, conservative next-cell reservations and moving obstacles. Does not invoke MADQN.
 - Scalability: online auction + A* with 3, 5 or 10 robots, 10/15/20-cell-square warehouses, 12 tasks and three fixed seeds per configuration. No MADQN retraining.
+- MADQN optimization: separate Double DQN fine-tuning and matched evaluation on the original layout and four alternative starts. Original checkpoint remains the default; no A* guidance is used.
 - No notebook execution, no weight modification and no model training occurs when opening this app.
 - This is a research demonstration, not an industrial robot safety controller.''')
